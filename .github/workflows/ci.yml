@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  hybrid-answer-reuse:
+    name: hybrid_answer_reuse (pytest)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.12.5"
+      - name: Install the package without the embedding model extra
+        run: uv sync --locked --package hybrid-answer-reuse
+      - name: Run tests
+        run: uv run --locked --package hybrid-answer-reuse pytest hybrid_answer_reuse -q
+      - name: Offline demo with the Mock LLM
+        run: uv run --locked --package hybrid-answer-reuse answer-reuse-demo --embedder hashing
+
