@@ -1,6 +1,6 @@
 # 모노레포 구조 기준
 
-세 프로젝트는 **같은 위치에서 같은 역할을 찾을 수 있도록** 구성합니다.
+네 프로젝트는 **같은 위치에서 같은 역할을 찾을 수 있도록** 구성합니다.
 Python 구현은 `src`, 테스트는 `tests`, 상세 설명은 `docs`에 둡니다.
 
 ```text
@@ -23,9 +23,10 @@ Python 구현은 `src`, 테스트는 `tests`, 상세 설명은 `docs`에 둡니�
 | `presentation_attitude_assessment` | `presentation_attitude` | 공통 uv workspace |
 | `writing_data_synthesis` | `writing_synthesis` | 공통 uv workspace |
 | `child_speech_recognition` | `child_speech` | 별도 CUDA/NeMo 환경 |
+| `hybrid_answer_reuse` | `answer_reuse` | 공통 uv workspace |
 
 환경이 달라도 패키지 구조는 같습니다. ASR의 GPU 라이브러리는 공통 환경과 충돌할 수 있어
-별도로 설치합니다. 세 프로젝트 모두 Python 3.13.x를 기준으로 합니다.
+별도로 설치합니다. 네 프로젝트 모두 Python 3.13.x를 기준으로 합니다.
 
 ## 프론트엔드 기준
 
@@ -70,7 +71,11 @@ uv sync --all-packages --locked
 uv run --locked writing-mock-smoke --data-dir .local-data/writing-layout-smoke
 uv run --locked python -m unittest discover -s presentation_attitude_assessment/tests -v
 uv run --locked python -m unittest discover -s writing_data_synthesis/tests -t writing_data_synthesis -v
+uv run --locked --package hybrid-answer-reuse pytest hybrid_answer_reuse -q
 ```
+
+답변 재사용 모듈은 pytest를 쓰며, `.github/workflows/ci.yml`에서도 이 테스트를 실행합니다.
+내려받은 평가 데이터와 임베딩 캐시는 `.local-data/hybrid_answer_reuse/`에 둡니다.
 
 ASR은 [전용 환경 설치](../child_speech_recognition/docs/EXPERIMENTS.md#run-the-code) 후 실행합니다.
 가벼운 결과 검증만 할 때는 ML 의존성 없이 패키지를 설치할 수 있습니다.

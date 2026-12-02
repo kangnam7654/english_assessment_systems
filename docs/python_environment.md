@@ -123,3 +123,12 @@ presentation and writing applications retain the shared Python 3.13 workspace.
 It is not a member of root `uv sync`: NeMo's GPU dependencies and NumPy constraints
 are isolated from the application dependency lock. See
 [the ASR experiment guide](../child_speech_recognition/docs/EXPERIMENTS.md#run-the-code).
+
+## 답변 재사용 모듈 추가 (2026-12-02)
+
+`hybrid_answer_reuse`를 workspace 멤버로 추가했다. 임베딩용 sentence-transformers는
+`embeddings` 추가 의존성으로 선언했고 루트가 이를 포함해 설치한다. pytest는 이 멤버의 개발 의존성이다.
+lockfile에는 sentence-transformers, transformers, scikit-learn, py7zr 등이 새로 들어왔다.
+기존 패키지의 확정 버전은 바꾸지 않았다. 처음 잠글 때 click이 8.5.1로 올라가 `click==8.3.1`로
+되돌렸고, 그 결과 huggingface-hub 1.16.1과 transformers 5.17.0이 선택되었다.
+정확한 버전은 `uv.lock`을 따른다.

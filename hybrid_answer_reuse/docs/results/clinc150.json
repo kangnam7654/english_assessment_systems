@@ -1,0 +1,4354 @@
+{
+  "date": "2026-12-02",
+  "dataset": {
+    "dataset": "clinc150",
+    "source": {
+      "url": "https://raw.githubusercontent.com/clinc/oos-eval/828f8093932c8fe6ca7936c3d2e52903b1c523de/data/data_full.json",
+      "sha256": "36923c3705a59e08fe9c3883d8bc2dd966ef93e22cb78ac41171782a698d56e0",
+      "license": "CC BY 3.0"
+    },
+    "config": {
+      "stored_per_intent": 100,
+      "seed": 13
+    },
+    "counts": {
+      "intents": 150,
+      "stored_questions": 15000,
+      "incoming_in_scope": 7500,
+      "incoming_out_of_scope": 1200,
+      "dev": 4301,
+      "test": 4399
+    }
+  },
+  "stored_questions_used": 15000,
+  "embedder": "sentence-transformers/all-MiniLM-L6-v2@1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+  "alpha_grid": [
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8,
+    0.9
+  ],
+  "config": {
+    "targets": [
+      0.9,
+      0.95
+    ],
+    "min_reused": 5,
+    "rrf_k": 60,
+    "rrf_depth": 100,
+    "bootstrap_reps": 2000,
+    "seed": 0
+  },
+  "environment": {
+    "python": "3.13.15",
+    "machine": "arm64",
+    "system": "Darwin"
+  },
+  "timing": {
+    "bm25_index_seconds": 0.04,
+    "embedding_seconds_including_cache": 5.31,
+    "scoring_seconds_all_variants": 6.42
+  },
+  "report": {
+    "alpha_by_target": {
+      "0.9": 0.5,
+      "0.95": 0.8
+    },
+    "alpha_search_dev_llm_call_rate": {
+      "0.9": {
+        "0.1": 0.3452685421994885,
+        "0.2": 0.2192513368983957,
+        "0.3": 0.20344106021855382,
+        "0.4": 0.2020460358056266,
+        "0.5": 0.19274587305277843,
+        "0.6": 0.19274587305277843,
+        "0.7": 0.19972099511741456,
+        "0.8": 0.1969309462915601,
+        "0.9": 0.19925598697977215
+      },
+      "0.95": {
+        "0.1": 0.7295977679609393,
+        "0.2": 0.575680074401302,
+        "0.3": 0.5038363171355499,
+        "0.4": 0.45849802371541504,
+        "0.5": 0.4150197628458498,
+        "0.6": 0.3896768193443385,
+        "0.7": 0.38456172983027204,
+        "0.8": 0.3706114857009998,
+        "0.9": 0.3831667054173448
+      }
+    },
+    "operating_points": {
+      "bm25": [
+        {
+          "target": 0.9,
+          "variant": "bm25",
+          "threshold": 0.30597739301706944,
+          "dev": {
+            "threshold": 0.30597739301706944,
+            "questions": 4301,
+            "llm_calls": 2558,
+            "llm_call_rate": 0.5947454080446408,
+            "reused": 1743,
+            "reuse_precision": 0.9001721170395869,
+            "answerable_reused_correctly": 0.4204180064308682,
+            "unanswerable_reused": 0.01757469244288225
+          },
+          "test": {
+            "threshold": 0.30597739301706944,
+            "questions": 4399,
+            "llm_calls": 2640,
+            "llm_call_rate": 0.6001363946351443,
+            "reused": 1759,
+            "reuse_precision": 0.9067652075042638,
+            "answerable_reused_correctly": 0.42330148619957536,
+            "unanswerable_reused": 0.017432646592709985
+          },
+          "test_bootstrap_95": {
+            "llm_call_rate": [
+              0.5855876335530803,
+              0.6144578313253012
+            ],
+            "reuse_precision": [
+              0.8930994530328836,
+              0.9205266814197305
+            ]
+          }
+        },
+        {
+          "target": 0.95,
+          "variant": "bm25",
+          "threshold": 0.4370196673747985,
+          "dev": {
+            "threshold": 0.4370196673747985,
+            "questions": 4301,
+            "llm_calls": 3849,
+            "llm_call_rate": 0.8949081608928157,
+            "reused": 452,
+            "reuse_precision": 0.9513274336283186,
+            "answerable_reused_correctly": 0.1152197213290461,
+            "unanswerable_reused": 0.0035149384885764497
+          },
+          "test": {
+            "threshold": 0.4370196673747985,
+            "questions": 4399,
+            "llm_calls": 3955,
+            "llm_call_rate": 0.8990679699931803,
+            "reused": 444,
+            "reuse_precision": 0.9346846846846847,
+            "answerable_reused_correctly": 0.1101380042462845,
+            "unanswerable_reused": 0.0
+          },
+          "test_bootstrap_95": {
+            "llm_call_rate": [
+              0.8906569674926119,
+              0.9077062968856559
+            ],
+            "reuse_precision": [
+              0.9116930962472225,
+              0.9577489527327901
+            ]
+          }
+        }
+      ],
+      "vector": [
+        {
+          "target": 0.9,
+          "variant": "vector",
+          "threshold": 0.6137452125549316,
+          "dev": {
+            "threshold": 0.6137452125549316,
+            "questions": 4301,
+            "llm_calls": 879,
+            "llm_call_rate": 0.20437107649383865,
+            "reused": 3422,
+            "reuse_precision": 0.9000584453535944,
+            "answerable_reused_correctly": 0.8252947481243301,
+            "unanswerable_reused": 0.10017574692442882
+          },
+          "test": {
+            "threshold": 0.6137452125549316,
+            "questions": 4399,
+            "llm_calls": 932,
+            "llm_call_rate": 0.21186633325755855,
+            "reused": 3467,
+            "reuse_precision": 0.8849149120276897,
+            "answerable_reused_correctly": 0.8142250530785563,
+            "unanswerable_reused": 0.11251980982567353
+          },
+          "test_bootstrap_95": {
+            "llm_call_rate": [
+              0.1998181404864742,
+              0.2236872016367356
+            ],
+            "reuse_precision": [
+              0.8743476316977098,
+              0.8959750957572472
+            ]
+          }
+        },
+        {
+          "target": 0.95,
+          "variant": "vector",
+          "threshold": 0.7420872449874878,
+          "dev": {
+            "threshold": 0.7420872449874878,
+            "questions": 4301,
+            "llm_calls": 1675,
+            "llm_call_rate": 0.3894443152755173,
+            "reused": 2626,
+            "reuse_precision": 0.9501142421934501,
+            "answerable_reused_correctly": 0.6685423365487674,
+            "unanswerable_reused": 0.015817223198594025
+          },
+          "test": {
+            "threshold": 0.7420872449874878,
+            "questions": 4399,
+            "llm_calls": 1757,
+            "llm_call_rate": 0.39940895658104114,
+            "reused": 2642,
+            "reuse_precision": 0.9492808478425435,
+            "answerable_reused_correctly": 0.6656050955414012,
+            "unanswerable_reused": 0.014263074484944533
+          },
+          "test_bootstrap_95": {
+            "llm_call_rate": [
+              0.3855421686746988,
+              0.413730393271198
+            ],
+            "reuse_precision": [
+              0.9406351107620715,
+              0.9576260778131767
+            ]
+          }
+        }
+      ],
+      "hybrid_rrf": [
+        {
+          "target": 0.9,
+          "variant": "hybrid_rrf",
+          "threshold": 1.0,
+          "dev": {
+            "threshold": 1.0,
+            "questions": 4301,
+            "llm_calls": 3165,
+            "llm_call_rate": 0.7358753778191118,
+            "reused": 1136,
+            "reuse_precision": 0.9040492957746479,
+            "answerable_reused_correctly": 0.27518756698821006,
+            "unanswerable_reused": 0.070298769771529
+          },
+          "test": {
+            "threshold": 1.0,
+            "questions": 4399,
+            "llm_calls": 3287,
+            "llm_call_rate": 0.7472152761991362,
+            "reused": 1112,
+            "reuse_precision": 0.9046762589928058,
+            "answerable_reused_correctly": 0.2669851380042463,
+            "unanswerable_reused": 0.060221870047543584
+          },
+          "test_bootstrap_95": {
+            "llm_call_rate": [
+              0.7344851102523301,
+              0.759718117754035
+            ],
+            "reuse_precision": [
+              0.887183766502531,
+              0.9215004110475591
+            ]
+          }
+        },
+        {
+          "target": 0.95,
+          "variant": "hybrid_rrf",
+          "threshold": null
+        }
+      ],
+      "hybrid_weighted": [
+        {
+          "target": 0.9,
+          "variant": "hybrid_weighted@0.5",
+          "threshold": 0.37686173415048635,
+          "dev": {
+            "threshold": 0.37686173415048635,
+            "questions": 4301,
+            "llm_calls": 829,
+            "llm_call_rate": 0.19274587305277843,
+            "reused": 3472,
+            "reuse_precision": 0.9000576036866359,
+            "answerable_reused_correctly": 0.837352625937835,
+            "unanswerable_reused": 0.1054481546572935
+          },
+          "test": {
+            "threshold": 0.37686173415048635,
+            "questions": 4399,
+            "llm_calls": 889,
+            "llm_call_rate": 0.20209138440554672,
+            "reused": 3510,
+            "reuse_precision": 0.8897435897435897,
+            "answerable_reused_correctly": 0.8288216560509554,
+            "unanswerable_reused": 0.12044374009508717
+          },
+          "test_bootstrap_95": {
+            "llm_call_rate": [
+              0.1904921573084792,
+              0.2134576040009093
+            ],
+            "reuse_precision": [
+              0.8791049300925172,
+              0.9000566332032287
+            ]
+          }
+        },
+        {
+          "target": 0.95,
+          "variant": "hybrid_weighted@0.8",
+          "threshold": 0.6257650769744111,
+          "dev": {
+            "threshold": 0.6257650769744111,
+            "questions": 4301,
+            "llm_calls": 1594,
+            "llm_call_rate": 0.3706114857009998,
+            "reused": 2707,
+            "reuse_precision": 0.9501292944218692,
+            "answerable_reused_correctly": 0.6891747052518756,
+            "unanswerable_reused": 0.015817223198594025
+          },
+          "test": {
+            "threshold": 0.6257650769744111,
+            "questions": 4399,
+            "llm_calls": 1684,
+            "llm_call_rate": 0.3828142759718118,
+            "reused": 2715,
+            "reuse_precision": 0.9480662983425414,
+            "answerable_reused_correctly": 0.6831210191082803,
+            "unanswerable_reused": 0.01901743264659271
+          },
+          "test_bootstrap_95": {
+            "llm_call_rate": [
+              0.3689474880654694,
+              0.39668674698795175
+            ],
+            "reuse_precision": [
+              0.9397139143392831,
+              0.9564117192992299
+            ]
+          }
+        }
+      ]
+    },
+    "paired_differences": {
+      "0.9": {
+        "hybrid_weighted_minus_vector": {
+          "llm_call_rate": -0.009774948852011828,
+          "llm_call_rate_95": [
+            -0.016140031825414874,
+            -0.002727892702887008
+          ],
+          "reuse_precision": 0.004828677715900009,
+          "reuse_precision_95": [
+            -0.0031985995141514453,
+            0.012451332127294237
+          ]
+        },
+        "hybrid_weighted_minus_bm25": {
+          "llm_call_rate": -0.3980450102295976,
+          "llm_call_rate_95": [
+            -0.41282109570356895,
+            -0.3837235735394408
+          ],
+          "reuse_precision": -0.017021617760674124,
+          "reuse_precision_95": [
+            -0.031734441061883945,
+            -0.0031352410609173527
+          ]
+        }
+      },
+      "0.95": {
+        "hybrid_weighted_minus_vector": {
+          "llm_call_rate": -0.016594680609229362,
+          "llm_call_rate_95": [
+            -0.021146851557172084,
+            -0.012275517162991578
+          ],
+          "reuse_precision": -0.0012145495000021045,
+          "reuse_precision_95": [
+            -0.005298464592355006,
+            0.0025554915595028646
+          ]
+        },
+        "hybrid_weighted_minus_bm25": {
+          "llm_call_rate": -0.5162536940213684,
+          "llm_call_rate_95": [
+            -0.5303478063196181,
+            -0.5021595817231189
+          ],
+          "reuse_precision": 0.013381613657856728,
+          "reuse_precision_95": [
+            -0.009678958656882517,
+            0.037090233688531184
+          ]
+        }
+      }
+    },
+    "top1_accuracy_on_answerable": {
+      "bm25": {
+        "dev": 0.8314576634512326,
+        "test": 0.8301486199575372
+      },
+      "vector": {
+        "dev": 0.8885316184351554,
+        "test": 0.8744692144373672
+      },
+      "hybrid_rrf": {
+        "dev": 0.8989817792068596,
+        "test": 0.8898619957537155
+      },
+      "hybrid_weighted": {
+        "dev": 0.8984458735262594,
+        "test": 0.8895966029723992
+      }
+    },
+    "test_curves": {
+      "bm25": [
+        {
+          "threshold": 0.7951449543413082,
+          "llm_call_rate": 0.9997726756080928,
+          "reused": 1,
+          "reuse_precision": 1.0
+        },
+        {
+          "threshold": 0.6161820558659548,
+          "llm_call_rate": 0.9922709706751535,
+          "reused": 34,
+          "reuse_precision": 0.8529411764705882
+        },
+        {
+          "threshold": 0.5778578803262397,
+          "llm_call_rate": 0.9845419413503069,
+          "reused": 68,
+          "reuse_precision": 0.8529411764705882
+        },
+        {
+          "threshold": 0.5440217978262031,
+          "llm_call_rate": 0.9786315071607183,
+          "reused": 94,
+          "reuse_precision": 0.8936170212765957
+        },
+        {
+          "threshold": 0.544021797826203,
+          "llm_call_rate": 0.9731757217549443,
+          "reused": 118,
+          "reuse_precision": 0.8813559322033898
+        },
+        {
+          "threshold": 0.513929026682909,
+          "llm_call_rate": 0.9652193680381905,
+          "reused": 153,
+          "reuse_precision": 0.8954248366013072
+        },
+        {
+          "threshold": 0.5133907155549083,
+          "llm_call_rate": 0.960218231416231,
+          "reused": 175,
+          "reuse_precision": 0.9028571428571428
+        },
+        {
+          "threshold": 0.4869909390262512,
+          "llm_call_rate": 0.9540804728347352,
+          "reused": 202,
+          "reuse_precision": 0.9158415841584159
+        },
+        {
+          "threshold": 0.4869909390262511,
+          "llm_call_rate": 0.9490793362127756,
+          "reused": 224,
+          "reuse_precision": 0.90625
+        },
+        {
+          "threshold": 0.486990939026251,
+          "llm_call_rate": 0.9440781995908161,
+          "reused": 246,
+          "reuse_precision": 0.9146341463414634
+        },
+        {
+          "threshold": 0.475168491210164,
+          "llm_call_rate": 0.9390770629688565,
+          "reused": 268,
+          "reuse_precision": 0.9216417910447762
+        },
+        {
+          "threshold": 0.46433712714914893,
+          "llm_call_rate": 0.9340759263468971,
+          "reused": 290,
+          "reuse_precision": 0.9241379310344827
+        },
+        {
+          "threshold": 0.46273617430551944,
+          "llm_call_rate": 0.9268015458058649,
+          "reused": 322,
+          "reuse_precision": 0.9285714285714286
+        },
+        {
+          "threshold": 0.45896315297755885,
+          "llm_call_rate": 0.9218004091839054,
+          "reused": 344,
+          "reuse_precision": 0.9331395348837209
+        },
+        {
+          "threshold": 0.4523169064207199,
+          "llm_call_rate": 0.9167992725619459,
+          "reused": 366,
+          "reuse_precision": 0.9316939890710383
+        },
+        {
+          "threshold": 0.443979881394116,
+          "llm_call_rate": 0.9117981359399864,
+          "reused": 388,
+          "reuse_precision": 0.9304123711340206
+        },
+        {
+          "threshold": 0.44078282202638436,
+          "llm_call_rate": 0.9056603773584906,
+          "reused": 415,
+          "reuse_precision": 0.9301204819277108
+        },
+        {
+          "threshold": 0.43875186670628336,
+          "llm_call_rate": 0.900659240736531,
+          "reused": 437,
+          "reuse_precision": 0.9336384439359268
+        },
+        {
+          "threshold": 0.4337456126601251,
+          "llm_call_rate": 0.8956581041145715,
+          "reused": 459,
+          "reuse_precision": 0.9324618736383442
+        },
+        {
+          "threshold": 0.4299274776685714,
+          "llm_call_rate": 0.8906569674926119,
+          "reused": 481,
+          "reuse_precision": 0.9355509355509356
+        },
+        {
+          "threshold": 0.42655459950954816,
+          "llm_call_rate": 0.8856558308706525,
+          "reused": 503,
+          "reuse_precision": 0.9343936381709742
+        },
+        {
+          "threshold": 0.4228457137291785,
+          "llm_call_rate": 0.8806546942486929,
+          "reused": 525,
+          "reuse_precision": 0.9352380952380952
+        },
+        {
+          "threshold": 0.42024137798285194,
+          "llm_call_rate": 0.8756535576267334,
+          "reused": 547,
+          "reuse_precision": 0.9378427787934186
+        },
+        {
+          "threshold": 0.4165727222347022,
+          "llm_call_rate": 0.8706524210047738,
+          "reused": 569,
+          "reuse_precision": 0.9349736379613357
+        },
+        {
+          "threshold": 0.41293357375045553,
+          "llm_call_rate": 0.8656512843828142,
+          "reused": 591,
+          "reuse_precision": 0.9306260575296108
+        },
+        {
+          "threshold": 0.4098839214264366,
+          "llm_call_rate": 0.8606501477608547,
+          "reused": 613,
+          "reuse_precision": 0.933115823817292
+        },
+        {
+          "threshold": 0.40611842942502413,
+          "llm_call_rate": 0.8556490111388952,
+          "reused": 635,
+          "reuse_precision": 0.9322834645669291
+        },
+        {
+          "threshold": 0.4026013696499858,
+          "llm_call_rate": 0.8506478745169357,
+          "reused": 657,
+          "reuse_precision": 0.9299847792998478
+        },
+        {
+          "threshold": 0.4015302492879972,
+          "llm_call_rate": 0.8456467378949761,
+          "reused": 679,
+          "reuse_precision": 0.930780559646539
+        },
+        {
+          "threshold": 0.39865183437339335,
+          "llm_call_rate": 0.8406456012730166,
+          "reused": 701,
+          "reuse_precision": 0.9315263908701854
+        },
+        {
+          "threshold": 0.39659997406158504,
+          "llm_call_rate": 0.835644464651057,
+          "reused": 723,
+          "reuse_precision": 0.9336099585062241
+        },
+        {
+          "threshold": 0.3934082872016474,
+          "llm_call_rate": 0.8306433280290976,
+          "reused": 745,
+          "reuse_precision": 0.9315436241610738
+        },
+        {
+          "threshold": 0.3915206620324473,
+          "llm_call_rate": 0.825642191407138,
+          "reused": 767,
+          "reuse_precision": 0.9322033898305084
+        },
+        {
+          "threshold": 0.38940873092033373,
+          "llm_call_rate": 0.8206410547851785,
+          "reused": 789,
+          "reuse_precision": 0.9315589353612167
+        },
+        {
+          "threshold": 0.386954496948139,
+          "llm_call_rate": 0.8156399181632189,
+          "reused": 811,
+          "reuse_precision": 0.9321824907521579
+        },
+        {
+          "threshold": 0.3849750699218345,
+          "llm_call_rate": 0.8106387815412593,
+          "reused": 833,
+          "reuse_precision": 0.9339735894357744
+        },
+        {
+          "threshold": 0.38221423648885405,
+          "llm_call_rate": 0.8056376449192998,
+          "reused": 855,
+          "reuse_precision": 0.9333333333333333
+        },
+        {
+          "threshold": 0.3799055006098564,
+          "llm_call_rate": 0.8006365082973403,
+          "reused": 877,
+          "reuse_precision": 0.9338654503990877
+        },
+        {
+          "threshold": 0.3772345673099812,
+          "llm_call_rate": 0.7956353716753808,
+          "reused": 899,
+          "reuse_precision": 0.9354838709677419
+        },
+        {
+          "threshold": 0.37511364606903064,
+          "llm_call_rate": 0.7906342350534212,
+          "reused": 921,
+          "reuse_precision": 0.9348534201954397
+        },
+        {
+          "threshold": 0.37289749848518544,
+          "llm_call_rate": 0.7856330984314617,
+          "reused": 943,
+          "reuse_precision": 0.9342523860021209
+        },
+        {
+          "threshold": 0.37103422945373676,
+          "llm_call_rate": 0.7806319618095021,
+          "reused": 965,
+          "reuse_precision": 0.9347150259067357
+        },
+        {
+          "threshold": 0.3689107019067644,
+          "llm_call_rate": 0.7756308251875427,
+          "reused": 987,
+          "reuse_precision": 0.9351570415400202
+        },
+        {
+          "threshold": 0.36713340520476395,
+          "llm_call_rate": 0.7706296885655831,
+          "reused": 1009,
+          "reuse_precision": 0.9326065411298315
+        },
+        {
+          "threshold": 0.36477980992608894,
+          "llm_call_rate": 0.7656285519436236,
+          "reused": 1031,
+          "reuse_precision": 0.930164888457808
+        },
+        {
+          "threshold": 0.3621729079416785,
+          "llm_call_rate": 0.760627415321664,
+          "reused": 1053,
+          "reuse_precision": 0.929724596391263
+        },
+        {
+          "threshold": 0.36008650156167415,
+          "llm_call_rate": 0.7556262786997044,
+          "reused": 1075,
+          "reuse_precision": 0.9274418604651162
+        },
+        {
+          "threshold": 0.3585312116351762,
+          "llm_call_rate": 0.7506251420777449,
+          "reused": 1097,
+          "reuse_precision": 0.92616226071103
+        },
+        {
+          "threshold": 0.3567939177058057,
+          "llm_call_rate": 0.7456240054557854,
+          "reused": 1119,
+          "reuse_precision": 0.9267202859696158
+        },
+        {
+          "threshold": 0.3546914227175732,
+          "llm_call_rate": 0.7406228688338259,
+          "reused": 1141,
+          "reuse_precision": 0.9237510955302366
+        },
+        {
+          "threshold": 0.3535077177550574,
+          "llm_call_rate": 0.7356217322118663,
+          "reused": 1163,
+          "reuse_precision": 0.9226139294926913
+        },
+        {
+          "threshold": 0.3518442419086643,
+          "llm_call_rate": 0.7306205955899068,
+          "reused": 1185,
+          "reuse_precision": 0.9172995780590717
+        },
+        {
+          "threshold": 0.3490389842913428,
+          "llm_call_rate": 0.7256194589679472,
+          "reused": 1207,
+          "reuse_precision": 0.9179784589892295
+        },
+        {
+          "threshold": 0.3473875574190959,
+          "llm_call_rate": 0.7206183223459878,
+          "reused": 1229,
+          "reuse_precision": 0.9186330349877949
+        },
+        {
+          "threshold": 0.34525653726397443,
+          "llm_call_rate": 0.7156171857240282,
+          "reused": 1251,
+          "reuse_precision": 0.9160671462829736
+        },
+        {
+          "threshold": 0.3433936458653874,
+          "llm_call_rate": 0.7106160491020687,
+          "reused": 1273,
+          "reuse_precision": 0.9175176747839748
+        },
+        {
+          "threshold": 0.3417069418463554,
+          "llm_call_rate": 0.7056149124801091,
+          "reused": 1295,
+          "reuse_precision": 0.9181467181467181
+        },
+        {
+          "threshold": 0.33947667035115275,
+          "llm_call_rate": 0.7006137758581495,
+          "reused": 1317,
+          "reuse_precision": 0.9187547456340167
+        },
+        {
+          "threshold": 0.3372965780879527,
+          "llm_call_rate": 0.69561263923619,
+          "reused": 1339,
+          "reuse_precision": 0.9171023151605676
+        },
+        {
+          "threshold": 0.3351517198051476,
+          "llm_call_rate": 0.6906115026142305,
+          "reused": 1361,
+          "reuse_precision": 0.9177075679647319
+        },
+        {
+          "threshold": 0.3337513473416626,
+          "llm_call_rate": 0.685610365992271,
+          "reused": 1383,
+          "reuse_precision": 0.9168474331164136
+        },
+        {
+          "threshold": 0.33197997787320316,
+          "llm_call_rate": 0.6806092293703114,
+          "reused": 1405,
+          "reuse_precision": 0.9153024911032028
+        },
+        {
+          "threshold": 0.3303367235612603,
+          "llm_call_rate": 0.6756080927483519,
+          "reused": 1427,
+          "reuse_precision": 0.9145059565522075
+        },
+        {
+          "threshold": 0.32918205387358496,
+          "llm_call_rate": 0.6706069561263923,
+          "reused": 1449,
+          "reuse_precision": 0.9144237405106971
+        },
+        {
+          "threshold": 0.32799821588063344,
+          "llm_call_rate": 0.6656058195044329,
+          "reused": 1471,
+          "reuse_precision": 0.9129843643779741
+        },
+        {
+          "threshold": 0.3266477079855665,
+          "llm_call_rate": 0.6606046828824733,
+          "reused": 1493,
+          "reuse_precision": 0.9129269926322839
+        },
+        {
+          "threshold": 0.32433250661962876,
+          "llm_call_rate": 0.6556035462605138,
+          "reused": 1515,
+          "reuse_precision": 0.9128712871287129
+        },
+        {
+          "threshold": 0.3226019558935184,
+          "llm_call_rate": 0.6506024096385542,
+          "reused": 1537,
+          "reuse_precision": 0.9128171763175016
+        },
+        {
+          "threshold": 0.3211409723938854,
+          "llm_call_rate": 0.6456012730165946,
+          "reused": 1559,
+          "reuse_precision": 0.9121231558691469
+        },
+        {
+          "threshold": 0.31957035787876936,
+          "llm_call_rate": 0.6406001363946351,
+          "reused": 1581,
+          "reuse_precision": 0.9114484503478811
+        },
+        {
+          "threshold": 0.31729782750398333,
+          "llm_call_rate": 0.6355989997726756,
+          "reused": 1603,
+          "reuse_precision": 0.9107922645040549
+        },
+        {
+          "threshold": 0.3157775347598119,
+          "llm_call_rate": 0.6305978631507161,
+          "reused": 1625,
+          "reuse_precision": 0.9095384615384615
+        },
+        {
+          "threshold": 0.31412967845325135,
+          "llm_call_rate": 0.6255967265287565,
+          "reused": 1647,
+          "reuse_precision": 0.9089253187613844
+        },
+        {
+          "threshold": 0.3129415482782844,
+          "llm_call_rate": 0.620595589906797,
+          "reused": 1669,
+          "reuse_precision": 0.908328340323547
+        },
+        {
+          "threshold": 0.3115108918597237,
+          "llm_call_rate": 0.6155944532848374,
+          "reused": 1691,
+          "reuse_precision": 0.9071555292726198
+        },
+        {
+          "threshold": 0.309842444727954,
+          "llm_call_rate": 0.610593316662878,
+          "reused": 1713,
+          "reuse_precision": 0.9065966141272621
+        },
+        {
+          "threshold": 0.30863815271098843,
+          "llm_call_rate": 0.6055921800409184,
+          "reused": 1735,
+          "reuse_precision": 0.9072046109510087
+        },
+        {
+          "threshold": 0.30643198690478274,
+          "llm_call_rate": 0.6005910434189589,
+          "reused": 1757,
+          "reuse_precision": 0.9072282299373933
+        },
+        {
+          "threshold": 0.30386211835841725,
+          "llm_call_rate": 0.5955899067969993,
+          "reused": 1779,
+          "reuse_precision": 0.9061270376616076
+        },
+        {
+          "threshold": 0.3022826128714946,
+          "llm_call_rate": 0.5905887701750397,
+          "reused": 1801,
+          "reuse_precision": 0.9044975013881177
+        },
+        {
+          "threshold": 0.30101153318487484,
+          "llm_call_rate": 0.5855876335530803,
+          "reused": 1823,
+          "reuse_precision": 0.9034558420186506
+        },
+        {
+          "threshold": 0.2996860182098872,
+          "llm_call_rate": 0.5805864969311207,
+          "reused": 1845,
+          "reuse_precision": 0.9035230352303523
+        },
+        {
+          "threshold": 0.2980349260442365,
+          "llm_call_rate": 0.5755853603091612,
+          "reused": 1867,
+          "reuse_precision": 0.9046598821638993
+        },
+        {
+          "threshold": 0.29676470817617245,
+          "llm_call_rate": 0.5705842236872016,
+          "reused": 1889,
+          "reuse_precision": 0.9052408681842244
+        },
+        {
+          "threshold": 0.29472212916882645,
+          "llm_call_rate": 0.5655830870652421,
+          "reused": 1911,
+          "reuse_precision": 0.9031920460491889
+        },
+        {
+          "threshold": 0.29285470648168843,
+          "llm_call_rate": 0.5605819504432825,
+          "reused": 1933,
+          "reuse_precision": 0.9027418520434558
+        },
+        {
+          "threshold": 0.29194399485220884,
+          "llm_call_rate": 0.5555808138213231,
+          "reused": 1955,
+          "reuse_precision": 0.9012787723785166
+        },
+        {
+          "threshold": 0.2901383816862807,
+          "llm_call_rate": 0.5505796771993635,
+          "reused": 1977,
+          "reuse_precision": 0.9008598887202832
+        },
+        {
+          "threshold": 0.2881842430604203,
+          "llm_call_rate": 0.545578540577404,
+          "reused": 1999,
+          "reuse_precision": 0.8994497248624312
+        },
+        {
+          "threshold": 0.2871090961822433,
+          "llm_call_rate": 0.5405774039554444,
+          "reused": 2021,
+          "reuse_precision": 0.8975754576942108
+        },
+        {
+          "threshold": 0.28593315910233863,
+          "llm_call_rate": 0.5355762673334848,
+          "reused": 2043,
+          "reuse_precision": 0.8976994615761136
+        },
+        {
+          "threshold": 0.2843050822461942,
+          "llm_call_rate": 0.5305751307115254,
+          "reused": 2065,
+          "reuse_precision": 0.8973365617433414
+        },
+        {
+          "threshold": 0.28312656919530815,
+          "llm_call_rate": 0.5255739940895658,
+          "reused": 2087,
+          "reuse_precision": 0.8969813128893148
+        },
+        {
+          "threshold": 0.2817843376213965,
+          "llm_call_rate": 0.5205728574676063,
+          "reused": 2109,
+          "reuse_precision": 0.8961593172119487
+        },
+        {
+          "threshold": 0.27950119502019716,
+          "llm_call_rate": 0.5155717208456467,
+          "reused": 2131,
+          "reuse_precision": 0.8953542937587987
+        },
+        {
+          "threshold": 0.2781407022914538,
+          "llm_call_rate": 0.5105705842236872,
+          "reused": 2153,
+          "reuse_precision": 0.8941012540640966
+        },
+        {
+          "threshold": 0.2763691190094179,
+          "llm_call_rate": 0.5055694476017276,
+          "reused": 2175,
+          "reuse_precision": 0.8937931034482759
+        },
+        {
+          "threshold": 0.27519528714307107,
+          "llm_call_rate": 0.5005683109797682,
+          "reused": 2197,
+          "reuse_precision": 0.8939462903959945
+        },
+        {
+          "threshold": 0.27409879485598887,
+          "llm_call_rate": 0.4955671743578086,
+          "reused": 2219,
+          "reuse_precision": 0.8922938260477693
+        },
+        {
+          "threshold": 0.2722806939320374,
+          "llm_call_rate": 0.49056603773584906,
+          "reused": 2241,
+          "reuse_precision": 0.892458723784025
+        },
+        {
+          "threshold": 0.2704568207191009,
+          "llm_call_rate": 0.4855649011138895,
+          "reused": 2263,
+          "reuse_precision": 0.8912947414935926
+        },
+        {
+          "threshold": 0.26897014873728015,
+          "llm_call_rate": 0.48056376449193,
+          "reused": 2285,
+          "reuse_precision": 0.8901531728665207
+        },
+        {
+          "threshold": 0.26766940569841474,
+          "llm_call_rate": 0.47556262786997044,
+          "reused": 2307,
+          "reuse_precision": 0.8885999133073256
+        },
+        {
+          "threshold": 0.26612879743148826,
+          "llm_call_rate": 0.4705614912480109,
+          "reused": 2329,
+          "reuse_precision": 0.888364104765994
+        },
+        {
+          "threshold": 0.26466223030874464,
+          "llm_call_rate": 0.4655603546260514,
+          "reused": 2351,
+          "reuse_precision": 0.887707358570821
+        },
+        {
+          "threshold": 0.2629770312228308,
+          "llm_call_rate": 0.46055921800409183,
+          "reused": 2373,
+          "reuse_precision": 0.8874841972187105
+        },
+        {
+          "threshold": 0.2615074829162117,
+          "llm_call_rate": 0.45555808138213233,
+          "reused": 2395,
+          "reuse_precision": 0.8860125260960334
+        },
+        {
+          "threshold": 0.2604049910272755,
+          "llm_call_rate": 0.4505569447601728,
+          "reused": 2417,
+          "reuse_precision": 0.8849813818783616
+        },
+        {
+          "threshold": 0.258866507901322,
+          "llm_call_rate": 0.4455558081382132,
+          "reused": 2439,
+          "reuse_precision": 0.8839688396883969
+        },
+        {
+          "threshold": 0.2571681056796803,
+          "llm_call_rate": 0.4405546715162537,
+          "reused": 2461,
+          "reuse_precision": 0.8829744006501422
+        },
+        {
+          "threshold": 0.2561475183301405,
+          "llm_call_rate": 0.43555353489429416,
+          "reused": 2483,
+          "reuse_precision": 0.8819975835682642
+        },
+        {
+          "threshold": 0.25494120086318656,
+          "llm_call_rate": 0.4305523982723346,
+          "reused": 2505,
+          "reuse_precision": 0.881437125748503
+        },
+        {
+          "threshold": 0.25381218539483974,
+          "llm_call_rate": 0.4255512616503751,
+          "reused": 2527,
+          "reuse_precision": 0.8800949742777998
+        },
+        {
+          "threshold": 0.252820682705605,
+          "llm_call_rate": 0.42055012502841554,
+          "reused": 2549,
+          "reuse_precision": 0.8795606120047077
+        },
+        {
+          "threshold": 0.25156820036419403,
+          "llm_call_rate": 0.415548988406456,
+          "reused": 2571,
+          "reuse_precision": 0.8770906262154804
+        },
+        {
+          "threshold": 0.24910838416075773,
+          "llm_call_rate": 0.4105478517844965,
+          "reused": 2593,
+          "reuse_precision": 0.8773621288083301
+        },
+        {
+          "threshold": 0.24733345214012006,
+          "llm_call_rate": 0.40554671516253693,
+          "reused": 2615,
+          "reuse_precision": 0.8749521988527724
+        },
+        {
+          "threshold": 0.24602459125633122,
+          "llm_call_rate": 0.40054557854057743,
+          "reused": 2637,
+          "reuse_precision": 0.8748577929465301
+        },
+        {
+          "threshold": 0.24447683421318622,
+          "llm_call_rate": 0.3955444419186179,
+          "reused": 2659,
+          "reuse_precision": 0.8747649492290335
+        },
+        {
+          "threshold": 0.24351793404930477,
+          "llm_call_rate": 0.3905433052966583,
+          "reused": 2681,
+          "reuse_precision": 0.8735546437896308
+        },
+        {
+          "threshold": 0.24174213560309657,
+          "llm_call_rate": 0.3855421686746988,
+          "reused": 2703,
+          "reuse_precision": 0.8719940806511284
+        },
+        {
+          "threshold": 0.23970594155262748,
+          "llm_call_rate": 0.38054103205273926,
+          "reused": 2725,
+          "reuse_precision": 0.8726605504587156
+        },
+        {
+          "threshold": 0.23842709105609028,
+          "llm_call_rate": 0.3755398954307797,
+          "reused": 2747,
+          "reuse_precision": 0.8714961776483436
+        },
+        {
+          "threshold": 0.23699626900136847,
+          "llm_call_rate": 0.3705387588088202,
+          "reused": 2769,
+          "reuse_precision": 0.8707114481762369
+        },
+        {
+          "threshold": 0.2353752261288962,
+          "llm_call_rate": 0.36553762218686064,
+          "reused": 2791,
+          "reuse_precision": 0.8695807954138302
+        },
+        {
+          "threshold": 0.2336472849943697,
+          "llm_call_rate": 0.3605364855649011,
+          "reused": 2813,
+          "reuse_precision": 0.8677568432278706
+        },
+        {
+          "threshold": 0.23230814655274662,
+          "llm_call_rate": 0.3555353489429416,
+          "reused": 2835,
+          "reuse_precision": 0.8677248677248677
+        },
+        {
+          "threshold": 0.2308785394611734,
+          "llm_call_rate": 0.35053421232098203,
+          "reused": 2857,
+          "reuse_precision": 0.8666433321666084
+        },
+        {
+          "threshold": 0.22942548918524247,
+          "llm_call_rate": 0.34553307569902253,
+          "reused": 2879,
+          "reuse_precision": 0.8634942688433483
+        },
+        {
+          "threshold": 0.22797645084117135,
+          "llm_call_rate": 0.340531939077063,
+          "reused": 2901,
+          "reuse_precision": 0.8621165115477422
+        },
+        {
+          "threshold": 0.22632937977023437,
+          "llm_call_rate": 0.3355308024551034,
+          "reused": 2923,
+          "reuse_precision": 0.8607594936708861
+        },
+        {
+          "threshold": 0.22431736591886928,
+          "llm_call_rate": 0.3305296658331439,
+          "reused": 2945,
+          "reuse_precision": 0.8590831918505942
+        },
+        {
+          "threshold": 0.22290497035127219,
+          "llm_call_rate": 0.32552852921118436,
+          "reused": 2967,
+          "reuse_precision": 0.8577687900235929
+        },
+        {
+          "threshold": 0.2216756741937463,
+          "llm_call_rate": 0.3205273925892248,
+          "reused": 2989,
+          "reuse_precision": 0.855470056875209
+        },
+        {
+          "threshold": 0.21989419084223108,
+          "llm_call_rate": 0.3155262559672653,
+          "reused": 3011,
+          "reuse_precision": 0.8535370308867486
+        },
+        {
+          "threshold": 0.2182205918621493,
+          "llm_call_rate": 0.31052511934530574,
+          "reused": 3033,
+          "reuse_precision": 0.8506429277942631
+        },
+        {
+          "threshold": 0.21695975934687617,
+          "llm_call_rate": 0.3055239827233462,
+          "reused": 3055,
+          "reuse_precision": 0.8500818330605565
+        },
+        {
+          "threshold": 0.21474334993637204,
+          "llm_call_rate": 0.3005228461013867,
+          "reused": 3077,
+          "reuse_precision": 0.8479038024049399
+        },
+        {
+          "threshold": 0.21295250585593334,
+          "llm_call_rate": 0.29552170947942713,
+          "reused": 3099,
+          "reuse_precision": 0.8447886414972572
+        },
+        {
+          "threshold": 0.21155019092274838,
+          "llm_call_rate": 0.29052057285746763,
+          "reused": 3121,
+          "reuse_precision": 0.8429990387696251
+        },
+        {
+          "threshold": 0.20971459790103406,
+          "llm_call_rate": 0.2855194362355081,
+          "reused": 3143,
+          "reuse_precision": 0.8428253261215399
+        },
+        {
+          "threshold": 0.20801144343597752,
+          "llm_call_rate": 0.2805182996135485,
+          "reused": 3165,
+          "reuse_precision": 0.8410742496050553
+        },
+        {
+          "threshold": 0.206213866136142,
+          "llm_call_rate": 0.275517162991589,
+          "reused": 3187,
+          "reuse_precision": 0.8402886727329777
+        },
+        {
+          "threshold": 0.20455883762387017,
+          "llm_call_rate": 0.27051602636962946,
+          "reused": 3209,
+          "reuse_precision": 0.839825490807105
+        },
+        {
+          "threshold": 0.20228168103185343,
+          "llm_call_rate": 0.2655148897476699,
+          "reused": 3231,
+          "reuse_precision": 0.8390591148251315
+        },
+        {
+          "threshold": 0.19999853159666164,
+          "llm_call_rate": 0.2605137531257104,
+          "reused": 3253,
+          "reuse_precision": 0.8379956962803566
+        },
+        {
+          "threshold": 0.1975835877761029,
+          "llm_call_rate": 0.25551261650375084,
+          "reused": 3275,
+          "reuse_precision": 0.8366412213740458
+        },
+        {
+          "threshold": 0.1963234338154847,
+          "llm_call_rate": 0.25051147988179134,
+          "reused": 3297,
+          "reuse_precision": 0.8346982104943889
+        },
+        {
+          "threshold": 0.19421210372804892,
+          "llm_call_rate": 0.2455103432598318,
+          "reused": 3319,
+          "reuse_precision": 0.8321783669780054
+        },
+        {
+          "threshold": 0.19263160451929404,
+          "llm_call_rate": 0.24050920663787223,
+          "reused": 3341,
+          "reuse_precision": 0.8290930859024245
+        },
+        {
+          "threshold": 0.19133749447931486,
+          "llm_call_rate": 0.2355080700159127,
+          "reused": 3363,
+          "reuse_precision": 0.8278322925958965
+        },
+        {
+          "threshold": 0.19028149671973324,
+          "llm_call_rate": 0.23050693339395317,
+          "reused": 3385,
+          "reuse_precision": 0.8262924667651403
+        },
+        {
+          "threshold": 0.18859311229430453,
+          "llm_call_rate": 0.22550579677199364,
+          "reused": 3407,
+          "reuse_precision": 0.8244790137951277
+        },
+        {
+          "threshold": 0.18751869405092272,
+          "llm_call_rate": 0.2205046601500341,
+          "reused": 3429,
+          "reuse_precision": 0.8232720909886264
+        },
+        {
+          "threshold": 0.18611327424129134,
+          "llm_call_rate": 0.21550352352807456,
+          "reused": 3451,
+          "reuse_precision": 0.821501014198783
+        },
+        {
+          "threshold": 0.18411526962546762,
+          "llm_call_rate": 0.21050238690611503,
+          "reused": 3473,
+          "reuse_precision": 0.8200403109703427
+        },
+        {
+          "threshold": 0.18222189004651076,
+          "llm_call_rate": 0.2055012502841555,
+          "reused": 3495,
+          "reuse_precision": 0.8188841201716738
+        },
+        {
+          "threshold": 0.18090153778888957,
+          "llm_call_rate": 0.20050011366219594,
+          "reused": 3517,
+          "reuse_precision": 0.8168893943702019
+        },
+        {
+          "threshold": 0.17942098891043912,
+          "llm_call_rate": 0.19549897704023642,
+          "reused": 3539,
+          "reuse_precision": 0.8154846001695394
+        },
+        {
+          "threshold": 0.17762134740626506,
+          "llm_call_rate": 0.1904978404182769,
+          "reused": 3561,
+          "reuse_precision": 0.8132547037349059
+        },
+        {
+          "threshold": 0.1757400170999291,
+          "llm_call_rate": 0.18549670379631736,
+          "reused": 3583,
+          "reuse_precision": 0.8104939994418086
+        },
+        {
+          "threshold": 0.17420861669341553,
+          "llm_call_rate": 0.1804955671743578,
+          "reused": 3605,
+          "reuse_precision": 0.8074895977808599
+        },
+        {
+          "threshold": 0.17186293889844872,
+          "llm_call_rate": 0.17549443055239827,
+          "reused": 3627,
+          "reuse_precision": 0.80479735318445
+        },
+        {
+          "threshold": 0.17022962608428652,
+          "llm_call_rate": 0.17049329393043874,
+          "reused": 3649,
+          "reuse_precision": 0.8021375719375171
+        },
+        {
+          "threshold": 0.16840639592303708,
+          "llm_call_rate": 0.1654921573084792,
+          "reused": 3671,
+          "reuse_precision": 0.800054481067829
+        },
+        {
+          "threshold": 0.16709394757775411,
+          "llm_call_rate": 0.16049102068651966,
+          "reused": 3693,
+          "reuse_precision": 0.7979962090441376
+        },
+        {
+          "threshold": 0.16438165322232698,
+          "llm_call_rate": 0.15548988406456013,
+          "reused": 3715,
+          "reuse_precision": 0.7954239569313594
+        },
+        {
+          "threshold": 0.16245852632871335,
+          "llm_call_rate": 0.1504887474426006,
+          "reused": 3737,
+          "reuse_precision": 0.7942199625367942
+        },
+        {
+          "threshold": 0.16022050111453892,
+          "llm_call_rate": 0.14548761082064104,
+          "reused": 3759,
+          "reuse_precision": 0.7922319765895185
+        },
+        {
+          "threshold": 0.15808756623147047,
+          "llm_call_rate": 0.14048647419868152,
+          "reused": 3781,
+          "reuse_precision": 0.790531605395398
+        },
+        {
+          "threshold": 0.15619225457099323,
+          "llm_call_rate": 0.135485337576722,
+          "reused": 3803,
+          "reuse_precision": 0.7885879568761504
+        },
+        {
+          "threshold": 0.15430038865269158,
+          "llm_call_rate": 0.13048420095476246,
+          "reused": 3825,
+          "reuse_precision": 0.7858823529411765
+        },
+        {
+          "threshold": 0.1525485300425885,
+          "llm_call_rate": 0.1254830643328029,
+          "reused": 3847,
+          "reuse_precision": 0.7832076943072525
+        },
+        {
+          "threshold": 0.1499704758050845,
+          "llm_call_rate": 0.12048192771084337,
+          "reused": 3869,
+          "reuse_precision": 0.7805634530886534
+        },
+        {
+          "threshold": 0.148750234045049,
+          "llm_call_rate": 0.11548079108888384,
+          "reused": 3891,
+          "reuse_precision": 0.7784631200205603
+        },
+        {
+          "threshold": 0.14674279618726124,
+          "llm_call_rate": 0.1104796544669243,
+          "reused": 3913,
+          "reuse_precision": 0.7768975210835676
+        },
+        {
+          "threshold": 0.14434400975251377,
+          "llm_call_rate": 0.10547851784496476,
+          "reused": 3935,
+          "reuse_precision": 0.7750952986022872
+        },
+        {
+          "threshold": 0.14245574169947908,
+          "llm_call_rate": 0.10047738122300523,
+          "reused": 3957,
+          "reuse_precision": 0.7725549658832449
+        },
+        {
+          "threshold": 0.1394404573676336,
+          "llm_call_rate": 0.09547624460104569,
+          "reused": 3979,
+          "reuse_precision": 0.770545363156572
+        },
+        {
+          "threshold": 0.13683407717143287,
+          "llm_call_rate": 0.09047510797908616,
+          "reused": 4001,
+          "reuse_precision": 0.767808047988003
+        },
+        {
+          "threshold": 0.13451322154278245,
+          "llm_call_rate": 0.08547397135712662,
+          "reused": 4023,
+          "reuse_precision": 0.7643549589858315
+        },
+        {
+          "threshold": 0.13228800898600687,
+          "llm_call_rate": 0.08047283473516709,
+          "reused": 4045,
+          "reuse_precision": 0.7624227441285538
+        },
+        {
+          "threshold": 0.13010622356324816,
+          "llm_call_rate": 0.07547169811320754,
+          "reused": 4067,
+          "reuse_precision": 0.7592820260634374
+        },
+        {
+          "threshold": 0.12821203160957462,
+          "llm_call_rate": 0.07047056149124802,
+          "reused": 4089,
+          "reuse_precision": 0.7564196625091709
+        },
+        {
+          "threshold": 0.12401298559790754,
+          "llm_call_rate": 0.06546942486928847,
+          "reused": 4111,
+          "reuse_precision": 0.7535879348090488
+        },
+        {
+          "threshold": 0.12120547780688078,
+          "llm_call_rate": 0.06046828824732894,
+          "reused": 4133,
+          "reuse_precision": 0.750544398741834
+        },
+        {
+          "threshold": 0.1172050003732676,
+          "llm_call_rate": 0.0554671516253694,
+          "reused": 4155,
+          "reuse_precision": 0.7468110709987966
+        },
+        {
+          "threshold": 0.114564845055902,
+          "llm_call_rate": 0.050466015003409866,
+          "reused": 4177,
+          "reuse_precision": 0.7438352884845583
+        },
+        {
+          "threshold": 0.1120834473399632,
+          "llm_call_rate": 0.04546487838145033,
+          "reused": 4199,
+          "reuse_precision": 0.7408906882591093
+        },
+        {
+          "threshold": 0.1082696552610905,
+          "llm_call_rate": 0.040463741759490794,
+          "reused": 4221,
+          "reuse_precision": 0.7379767827529021
+        },
+        {
+          "threshold": 0.10483338996629431,
+          "llm_call_rate": 0.03546260513753126,
+          "reused": 4243,
+          "reuse_precision": 0.7353287768088617
+        },
+        {
+          "threshold": 0.10166262193311,
+          "llm_call_rate": 0.03046146851557172,
+          "reused": 4265,
+          "reuse_precision": 0.7320046893317702
+        },
+        {
+          "threshold": 0.09808688505221728,
+          "llm_call_rate": 0.025460331893612183,
+          "reused": 4287,
+          "reuse_precision": 0.7282481922090039
+        },
+        {
+          "threshold": 0.0942079558031291,
+          "llm_call_rate": 0.020459195271652648,
+          "reused": 4309,
+          "reuse_precision": 0.7252262705964261
+        },
+        {
+          "threshold": 0.08963535820960634,
+          "llm_call_rate": 0.015458058649693112,
+          "reused": 4331,
+          "reuse_precision": 0.7217732625259755
+        },
+        {
+          "threshold": 0.08261191331440604,
+          "llm_call_rate": 0.010456922027733576,
+          "reused": 4353,
+          "reuse_precision": 0.7185848839880542
+        },
+        {
+          "threshold": 0.07529499477538468,
+          "llm_call_rate": 0.00545578540577404,
+          "reused": 4375,
+          "reuse_precision": 0.7149714285714286
+        },
+        {
+          "threshold": 0.0,
+          "llm_call_rate": 0.0,
+          "reused": 4399,
+          "reuse_precision": 0.7110706978858832
+        }
+      ],
+      "vector": [
+        {
+          "threshold": 1.0,
+          "llm_call_rate": 0.999090702432371,
+          "reused": 4,
+          "reuse_precision": 0.25
+        },
+        {
+          "threshold": 0.9927518367767334,
+          "llm_call_rate": 0.9940895658104114,
+          "reused": 26,
+          "reuse_precision": 0.8461538461538461
+        },
+        {
+          "threshold": 0.989810585975647,
+          "llm_call_rate": 0.989088429188452,
+          "reused": 48,
+          "reuse_precision": 0.9166666666666666
+        },
+        {
+          "threshold": 0.9873197078704834,
+          "llm_call_rate": 0.9840872925664924,
+          "reused": 70,
+          "reuse_precision": 0.9428571428571428
+        },
+        {
+          "threshold": 0.9843496084213257,
+          "llm_call_rate": 0.9790861559445329,
+          "reused": 92,
+          "reuse_precision": 0.9456521739130435
+        },
+        {
+          "threshold": 0.9821451902389526,
+          "llm_call_rate": 0.9740850193225733,
+          "reused": 114,
+          "reuse_precision": 0.9473684210526315
+        },
+        {
+          "threshold": 0.9801185131072998,
+          "llm_call_rate": 0.9690838827006137,
+          "reused": 136,
+          "reuse_precision": 0.9558823529411765
+        },
+        {
+          "threshold": 0.9777567386627197,
+          "llm_call_rate": 0.9640827460786542,
+          "reused": 158,
+          "reuse_precision": 0.9556962025316456
+        },
+        {
+          "threshold": 0.9747974872589111,
+          "llm_call_rate": 0.9590816094566947,
+          "reused": 180,
+          "reuse_precision": 0.9611111111111111
+        },
+        {
+          "threshold": 0.9732937216758728,
+          "llm_call_rate": 0.9540804728347352,
+          "reused": 202,
+          "reuse_precision": 0.9653465346534653
+        },
+        {
+          "threshold": 0.9708178043365479,
+          "llm_call_rate": 0.9490793362127756,
+          "reused": 224,
+          "reuse_precision": 0.9642857142857143
+        },
+        {
+          "threshold": 0.9687570333480835,
+          "llm_call_rate": 0.9440781995908161,
+          "reused": 246,
+          "reuse_precision": 0.967479674796748
+        },
+        {
+          "threshold": 0.9671210050582886,
+          "llm_call_rate": 0.9390770629688565,
+          "reused": 268,
+          "reuse_precision": 0.9701492537313433
+        },
+        {
+          "threshold": 0.9651497602462769,
+          "llm_call_rate": 0.9340759263468971,
+          "reused": 290,
+          "reuse_precision": 0.9689655172413794
+        },
+        {
+          "threshold": 0.9637649059295654,
+          "llm_call_rate": 0.9290747897249375,
+          "reused": 312,
+          "reuse_precision": 0.9711538461538461
+        },
+        {
+          "threshold": 0.962094783782959,
+          "llm_call_rate": 0.924073653102978,
+          "reused": 334,
+          "reuse_precision": 0.9730538922155688
+        },
+        {
+          "threshold": 0.9607180953025818,
+          "llm_call_rate": 0.9190725164810184,
+          "reused": 356,
+          "reuse_precision": 0.9747191011235955
+        },
+        {
+          "threshold": 0.9589565992355347,
+          "llm_call_rate": 0.9140713798590588,
+          "reused": 378,
+          "reuse_precision": 0.9735449735449735
+        },
+        {
+          "threshold": 0.9575666785240173,
+          "llm_call_rate": 0.9090702432370994,
+          "reused": 400,
+          "reuse_precision": 0.975
+        },
+        {
+          "threshold": 0.9555777907371521,
+          "llm_call_rate": 0.9040691066151398,
+          "reused": 422,
+          "reuse_precision": 0.9739336492890995
+        },
+        {
+          "threshold": 0.9542049169540405,
+          "llm_call_rate": 0.8990679699931803,
+          "reused": 444,
+          "reuse_precision": 0.9752252252252253
+        },
+        {
+          "threshold": 0.9519851207733154,
+          "llm_call_rate": 0.8940668333712207,
+          "reused": 466,
+          "reuse_precision": 0.9742489270386266
+        },
+        {
+          "threshold": 0.9506481885910034,
+          "llm_call_rate": 0.8890656967492612,
+          "reused": 488,
+          "reuse_precision": 0.9754098360655737
+        },
+        {
+          "threshold": 0.9487769603729248,
+          "llm_call_rate": 0.8840645601273016,
+          "reused": 510,
+          "reuse_precision": 0.9764705882352941
+        },
+        {
+          "threshold": 0.9472914338111877,
+          "llm_call_rate": 0.8790634235053422,
+          "reused": 532,
+          "reuse_precision": 0.9774436090225563
+        },
+        {
+          "threshold": 0.9463774561882019,
+          "llm_call_rate": 0.8740622868833826,
+          "reused": 554,
+          "reuse_precision": 0.9783393501805054
+        },
+        {
+          "threshold": 0.9445978999137878,
+          "llm_call_rate": 0.869061150261423,
+          "reused": 576,
+          "reuse_precision": 0.9791666666666666
+        },
+        {
+          "threshold": 0.9428111910820007,
+          "llm_call_rate": 0.8640600136394635,
+          "reused": 598,
+          "reuse_precision": 0.979933110367893
+        },
+        {
+          "threshold": 0.9411628842353821,
+          "llm_call_rate": 0.8590588770175039,
+          "reused": 620,
+          "reuse_precision": 0.9806451612903225
+        },
+        {
+          "threshold": 0.9392056465148926,
+          "llm_call_rate": 0.8540577403955445,
+          "reused": 642,
+          "reuse_precision": 0.9813084112149533
+        },
+        {
+          "threshold": 0.9378557801246643,
+          "llm_call_rate": 0.8490566037735849,
+          "reused": 664,
+          "reuse_precision": 0.9819277108433735
+        },
+        {
+          "threshold": 0.936548113822937,
+          "llm_call_rate": 0.8440554671516254,
+          "reused": 686,
+          "reuse_precision": 0.9795918367346939
+        },
+        {
+          "threshold": 0.9349157214164734,
+          "llm_call_rate": 0.8390543305296658,
+          "reused": 708,
+          "reuse_precision": 0.980225988700565
+        },
+        {
+          "threshold": 0.9331094026565552,
+          "llm_call_rate": 0.8340531939077063,
+          "reused": 730,
+          "reuse_precision": 0.9808219178082191
+        },
+        {
+          "threshold": 0.9320106506347656,
+          "llm_call_rate": 0.8290520572857467,
+          "reused": 752,
+          "reuse_precision": 0.9813829787234043
+        },
+        {
+          "threshold": 0.9305194616317749,
+          "llm_call_rate": 0.8240509206637873,
+          "reused": 774,
+          "reuse_precision": 0.9806201550387597
+        },
+        {
+          "threshold": 0.9292757511138916,
+          "llm_call_rate": 0.8190497840418277,
+          "reused": 796,
+          "reuse_precision": 0.9811557788944724
+        },
+        {
+          "threshold": 0.9275296926498413,
+          "llm_call_rate": 0.8140486474198682,
+          "reused": 818,
+          "reuse_precision": 0.980440097799511
+        },
+        {
+          "threshold": 0.9261454939842224,
+          "llm_call_rate": 0.8090475107979086,
+          "reused": 840,
+          "reuse_precision": 0.9809523809523809
+        },
+        {
+          "threshold": 0.9242181181907654,
+          "llm_call_rate": 0.804046374175949,
+          "reused": 862,
+          "reuse_precision": 0.9814385150812065
+        },
+        {
+          "threshold": 0.9230027198791504,
+          "llm_call_rate": 0.7990452375539896,
+          "reused": 884,
+          "reuse_precision": 0.9819004524886877
+        },
+        {
+          "threshold": 0.9221981763839722,
+          "llm_call_rate": 0.79404410093203,
+          "reused": 906,
+          "reuse_precision": 0.9823399558498896
+        },
+        {
+          "threshold": 0.9206321239471436,
+          "llm_call_rate": 0.7890429643100705,
+          "reused": 928,
+          "reuse_precision": 0.9827586206896551
+        },
+        {
+          "threshold": 0.9196218848228455,
+          "llm_call_rate": 0.7840418276881109,
+          "reused": 950,
+          "reuse_precision": 0.9831578947368421
+        },
+        {
+          "threshold": 0.9178800582885742,
+          "llm_call_rate": 0.7790406910661514,
+          "reused": 972,
+          "reuse_precision": 0.9835390946502057
+        },
+        {
+          "threshold": 0.9158734083175659,
+          "llm_call_rate": 0.7740395544441918,
+          "reused": 994,
+          "reuse_precision": 0.9839034205231388
+        },
+        {
+          "threshold": 0.9140807390213013,
+          "llm_call_rate": 0.7690384178222324,
+          "reused": 1016,
+          "reuse_precision": 0.9832677165354331
+        },
+        {
+          "threshold": 0.9127599000930786,
+          "llm_call_rate": 0.7640372812002728,
+          "reused": 1038,
+          "reuse_precision": 0.9836223506743738
+        },
+        {
+          "threshold": 0.9115371704101562,
+          "llm_call_rate": 0.7590361445783133,
+          "reused": 1060,
+          "reuse_precision": 0.9839622641509433
+        },
+        {
+          "threshold": 0.9094250202178955,
+          "llm_call_rate": 0.7540350079563537,
+          "reused": 1082,
+          "reuse_precision": 0.9833641404805915
+        },
+        {
+          "threshold": 0.9075950980186462,
+          "llm_call_rate": 0.7490338713343941,
+          "reused": 1104,
+          "reuse_precision": 0.9836956521739131
+        },
+        {
+          "threshold": 0.9048551917076111,
+          "llm_call_rate": 0.7440327347124347,
+          "reused": 1126,
+          "reuse_precision": 0.9840142095914742
+        },
+        {
+          "threshold": 0.9031518697738647,
+          "llm_call_rate": 0.7390315980904751,
+          "reused": 1148,
+          "reuse_precision": 0.9843205574912892
+        },
+        {
+          "threshold": 0.9015934467315674,
+          "llm_call_rate": 0.7340304614685156,
+          "reused": 1170,
+          "reuse_precision": 0.9846153846153847
+        },
+        {
+          "threshold": 0.8988357782363892,
+          "llm_call_rate": 0.729029324846556,
+          "reused": 1192,
+          "reuse_precision": 0.9832214765100671
+        },
+        {
+          "threshold": 0.8978452682495117,
+          "llm_call_rate": 0.7240281882245965,
+          "reused": 1214,
+          "reuse_precision": 0.9835255354200988
+        },
+        {
+          "threshold": 0.8957894444465637,
+          "llm_call_rate": 0.7190270516026369,
+          "reused": 1236,
+          "reuse_precision": 0.9838187702265372
+        },
+        {
+          "threshold": 0.8941811919212341,
+          "llm_call_rate": 0.7140259149806775,
+          "reused": 1258,
+          "reuse_precision": 0.9833068362480127
+        },
+        {
+          "threshold": 0.8925636410713196,
+          "llm_call_rate": 0.7090247783587179,
+          "reused": 1280,
+          "reuse_precision": 0.98359375
+        },
+        {
+          "threshold": 0.8902999758720398,
+          "llm_call_rate": 0.7040236417367584,
+          "reused": 1302,
+          "reuse_precision": 0.9838709677419355
+        },
+        {
+          "threshold": 0.888512372970581,
+          "llm_call_rate": 0.6990225051147988,
+          "reused": 1324,
+          "reuse_precision": 0.9833836858006042
+        },
+        {
+          "threshold": 0.8868595361709595,
+          "llm_call_rate": 0.6940213684928392,
+          "reused": 1346,
+          "reuse_precision": 0.9836552748885586
+        },
+        {
+          "threshold": 0.8845450282096863,
+          "llm_call_rate": 0.6890202318708798,
+          "reused": 1368,
+          "reuse_precision": 0.9831871345029239
+        },
+        {
+          "threshold": 0.8829730749130249,
+          "llm_call_rate": 0.6840190952489202,
+          "reused": 1390,
+          "reuse_precision": 0.983453237410072
+        },
+        {
+          "threshold": 0.8811796307563782,
+          "llm_call_rate": 0.6790179586269607,
+          "reused": 1412,
+          "reuse_precision": 0.9822946175637394
+        },
+        {
+          "threshold": 0.8795281648635864,
+          "llm_call_rate": 0.6740168220050011,
+          "reused": 1434,
+          "reuse_precision": 0.9818688981868898
+        },
+        {
+          "threshold": 0.8773621916770935,
+          "llm_call_rate": 0.6690156853830416,
+          "reused": 1456,
+          "reuse_precision": 0.9821428571428571
+        },
+        {
+          "threshold": 0.8758544921875,
+          "llm_call_rate": 0.664014548761082,
+          "reused": 1478,
+          "reuse_precision": 0.9817320703653586
+        },
+        {
+          "threshold": 0.8736360669136047,
+          "llm_call_rate": 0.6590134121391226,
+          "reused": 1500,
+          "reuse_precision": 0.982
+        },
+        {
+          "threshold": 0.8712365627288818,
+          "llm_call_rate": 0.654012275517163,
+          "reused": 1522,
+          "reuse_precision": 0.980946123521682
+        },
+        {
+          "threshold": 0.8695291876792908,
+          "llm_call_rate": 0.6490111388952035,
+          "reused": 1544,
+          "reuse_precision": 0.9805699481865285
+        },
+        {
+          "threshold": 0.8669927716255188,
+          "llm_call_rate": 0.6440100022732439,
+          "reused": 1566,
+          "reuse_precision": 0.9808429118773946
+        },
+        {
+          "threshold": 0.8648595213890076,
+          "llm_call_rate": 0.6390088656512843,
+          "reused": 1588,
+          "reuse_precision": 0.9785894206549118
+        },
+        {
+          "threshold": 0.8631237745285034,
+          "llm_call_rate": 0.6340077290293249,
+          "reused": 1610,
+          "reuse_precision": 0.9788819875776398
+        },
+        {
+          "threshold": 0.8606002926826477,
+          "llm_call_rate": 0.6290065924073653,
+          "reused": 1632,
+          "reuse_precision": 0.9785539215686274
+        },
+        {
+          "threshold": 0.8586204051971436,
+          "llm_call_rate": 0.6240054557854058,
+          "reused": 1654,
+          "reuse_precision": 0.9770253929866989
+        },
+        {
+          "threshold": 0.8568320274353027,
+          "llm_call_rate": 0.6190043191634462,
+          "reused": 1676,
+          "reuse_precision": 0.9761336515513126
+        },
+        {
+          "threshold": 0.8534978628158569,
+          "llm_call_rate": 0.6140031825414867,
+          "reused": 1698,
+          "reuse_precision": 0.9758539458186102
+        },
+        {
+          "threshold": 0.8515374660491943,
+          "llm_call_rate": 0.6090020459195271,
+          "reused": 1720,
+          "reuse_precision": 0.975
+        },
+        {
+          "threshold": 0.8497815132141113,
+          "llm_call_rate": 0.6040009092975677,
+          "reused": 1742,
+          "reuse_precision": 0.9747416762342136
+        },
+        {
+          "threshold": 0.8481830358505249,
+          "llm_call_rate": 0.5989997726756081,
+          "reused": 1764,
+          "reuse_precision": 0.9750566893424036
+        },
+        {
+          "threshold": 0.8464080095291138,
+          "llm_call_rate": 0.5939986360536486,
+          "reused": 1786,
+          "reuse_precision": 0.9748040313549832
+        },
+        {
+          "threshold": 0.8451019525527954,
+          "llm_call_rate": 0.588997499431689,
+          "reused": 1808,
+          "reuse_precision": 0.9751106194690266
+        },
+        {
+          "threshold": 0.8428360223770142,
+          "llm_call_rate": 0.5839963628097294,
+          "reused": 1830,
+          "reuse_precision": 0.9748633879781421
+        },
+        {
+          "threshold": 0.8413781523704529,
+          "llm_call_rate": 0.57899522618777,
+          "reused": 1852,
+          "reuse_precision": 0.9740820734341252
+        },
+        {
+          "threshold": 0.8387148976325989,
+          "llm_call_rate": 0.5739940895658104,
+          "reused": 1874,
+          "reuse_precision": 0.9743863393810032
+        },
+        {
+          "threshold": 0.8367180824279785,
+          "llm_call_rate": 0.5689929529438509,
+          "reused": 1896,
+          "reuse_precision": 0.9731012658227848
+        },
+        {
+          "threshold": 0.83442622423172,
+          "llm_call_rate": 0.5639918163218913,
+          "reused": 1918,
+          "reuse_precision": 0.9734098018769551
+        },
+        {
+          "threshold": 0.8319092392921448,
+          "llm_call_rate": 0.5589906796999318,
+          "reused": 1940,
+          "reuse_precision": 0.972680412371134
+        },
+        {
+          "threshold": 0.8294457793235779,
+          "llm_call_rate": 0.5539895430779722,
+          "reused": 1962,
+          "reuse_precision": 0.972986748216106
+        },
+        {
+          "threshold": 0.8267338275909424,
+          "llm_call_rate": 0.5489884064560128,
+          "reused": 1984,
+          "reuse_precision": 0.9732862903225806
+        },
+        {
+          "threshold": 0.824552595615387,
+          "llm_call_rate": 0.5439872698340532,
+          "reused": 2006,
+          "reuse_precision": 0.9730807577268196
+        },
+        {
+          "threshold": 0.8217594623565674,
+          "llm_call_rate": 0.5389861332120937,
+          "reused": 2028,
+          "reuse_precision": 0.9723865877712031
+        },
+        {
+          "threshold": 0.8188955783843994,
+          "llm_call_rate": 0.5339849965901341,
+          "reused": 2050,
+          "reuse_precision": 0.9721951219512195
+        },
+        {
+          "threshold": 0.8169020414352417,
+          "llm_call_rate": 0.5289838599681745,
+          "reused": 2072,
+          "reuse_precision": 0.9715250965250966
+        },
+        {
+          "threshold": 0.8149358034133911,
+          "llm_call_rate": 0.5239827233462151,
+          "reused": 2094,
+          "reuse_precision": 0.9703915950334289
+        },
+        {
+          "threshold": 0.8122844696044922,
+          "llm_call_rate": 0.5189815867242555,
+          "reused": 2116,
+          "reuse_precision": 0.9697542533081286
+        },
+        {
+          "threshold": 0.8107786774635315,
+          "llm_call_rate": 0.513980450102296,
+          "reused": 2138,
+          "reuse_precision": 0.9695977549111319
+        },
+        {
+          "threshold": 0.8073974847793579,
+          "llm_call_rate": 0.5089793134803364,
+          "reused": 2160,
+          "reuse_precision": 0.9689814814814814
+        },
+        {
+          "threshold": 0.803954541683197,
+          "llm_call_rate": 0.5039781768583769,
+          "reused": 2182,
+          "reuse_precision": 0.9670027497708524
+        },
+        {
+          "threshold": 0.8004148006439209,
+          "llm_call_rate": 0.49897704023641737,
+          "reused": 2204,
+          "reuse_precision": 0.9655172413793104
+        },
+        {
+          "threshold": 0.7975821495056152,
+          "llm_call_rate": 0.4939759036144578,
+          "reused": 2226,
+          "reuse_precision": 0.9640610961365679
+        },
+        {
+          "threshold": 0.795773983001709,
+          "llm_call_rate": 0.4889747669924983,
+          "reused": 2248,
+          "reuse_precision": 0.9626334519572953
+        },
+        {
+          "threshold": 0.7923904657363892,
+          "llm_call_rate": 0.48397363037053875,
+          "reused": 2270,
+          "reuse_precision": 0.9621145374449339
+        },
+        {
+          "threshold": 0.789783775806427,
+          "llm_call_rate": 0.4789724937485792,
+          "reused": 2292,
+          "reuse_precision": 0.9598603839441536
+        },
+        {
+          "threshold": 0.7872811555862427,
+          "llm_call_rate": 0.4739713571266197,
+          "reused": 2314,
+          "reuse_precision": 0.95980985306828
+        },
+        {
+          "threshold": 0.7846121788024902,
+          "llm_call_rate": 0.46897022050466014,
+          "reused": 2336,
+          "reuse_precision": 0.959332191780822
+        },
+        {
+          "threshold": 0.7819478511810303,
+          "llm_call_rate": 0.46396908388270064,
+          "reused": 2358,
+          "reuse_precision": 0.9584393553859203
+        },
+        {
+          "threshold": 0.7787498235702515,
+          "llm_call_rate": 0.4589679472607411,
+          "reused": 2380,
+          "reuse_precision": 0.9571428571428572
+        },
+        {
+          "threshold": 0.7742079496383667,
+          "llm_call_rate": 0.4539668106387815,
+          "reused": 2402,
+          "reuse_precision": 0.9567027477102414
+        },
+        {
+          "threshold": 0.7723579406738281,
+          "llm_call_rate": 0.448965674016822,
+          "reused": 2424,
+          "reuse_precision": 0.9554455445544554
+        },
+        {
+          "threshold": 0.769312858581543,
+          "llm_call_rate": 0.44396453739486247,
+          "reused": 2446,
+          "reuse_precision": 0.9550286181520851
+        },
+        {
+          "threshold": 0.7656407356262207,
+          "llm_call_rate": 0.4389634007729029,
+          "reused": 2468,
+          "reuse_precision": 0.9550243111831442
+        },
+        {
+          "threshold": 0.7626960873603821,
+          "llm_call_rate": 0.4339622641509434,
+          "reused": 2490,
+          "reuse_precision": 0.9538152610441767
+        },
+        {
+          "threshold": 0.7604910731315613,
+          "llm_call_rate": 0.42896112752898385,
+          "reused": 2512,
+          "reuse_precision": 0.9538216560509554
+        },
+        {
+          "threshold": 0.7569069862365723,
+          "llm_call_rate": 0.4239599909070243,
+          "reused": 2534,
+          "reuse_precision": 0.9526440410418311
+        },
+        {
+          "threshold": 0.7538696527481079,
+          "llm_call_rate": 0.4189588542850648,
+          "reused": 2556,
+          "reuse_precision": 0.952660406885759
+        },
+        {
+          "threshold": 0.7512269020080566,
+          "llm_call_rate": 0.41395771766310524,
+          "reused": 2578,
+          "reuse_precision": 0.952288595810706
+        },
+        {
+          "threshold": 0.7487284541130066,
+          "llm_call_rate": 0.40895658104114574,
+          "reused": 2600,
+          "reuse_precision": 0.9507692307692308
+        },
+        {
+          "threshold": 0.7449400424957275,
+          "llm_call_rate": 0.4039554444191862,
+          "reused": 2622,
+          "reuse_precision": 0.9496567505720824
+        },
+        {
+          "threshold": 0.7418627738952637,
+          "llm_call_rate": 0.3989543077972266,
+          "reused": 2644,
+          "reuse_precision": 0.9493192133131618
+        },
+        {
+          "threshold": 0.7395403385162354,
+          "llm_call_rate": 0.3939531711752671,
+          "reused": 2666,
+          "reuse_precision": 0.9474868717179294
+        },
+        {
+          "threshold": 0.7364769577980042,
+          "llm_call_rate": 0.38895203455330757,
+          "reused": 2688,
+          "reuse_precision": 0.9468005952380952
+        },
+        {
+          "threshold": 0.732714056968689,
+          "llm_call_rate": 0.383950897931348,
+          "reused": 2710,
+          "reuse_precision": 0.9446494464944649
+        },
+        {
+          "threshold": 0.7290456295013428,
+          "llm_call_rate": 0.3789497613093885,
+          "reused": 2732,
+          "reuse_precision": 0.9439970717423133
+        },
+        {
+          "threshold": 0.7253471612930298,
+          "llm_call_rate": 0.37394862468742895,
+          "reused": 2754,
+          "reuse_precision": 0.9433551198257081
+        },
+        {
+          "threshold": 0.7235170006752014,
+          "llm_call_rate": 0.3689474880654694,
+          "reused": 2776,
+          "reuse_precision": 0.9423631123919308
+        },
+        {
+          "threshold": 0.7201184034347534,
+          "llm_call_rate": 0.3639463514435099,
+          "reused": 2798,
+          "reuse_precision": 0.9410293066476054
+        },
+        {
+          "threshold": 0.7169396877288818,
+          "llm_call_rate": 0.35894521482155034,
+          "reused": 2820,
+          "reuse_precision": 0.9404255319148936
+        },
+        {
+          "threshold": 0.7142622470855713,
+          "llm_call_rate": 0.35394407819959084,
+          "reused": 2842,
+          "reuse_precision": 0.9398311048557354
+        },
+        {
+          "threshold": 0.7104625701904297,
+          "llm_call_rate": 0.3489429415776313,
+          "reused": 2864,
+          "reuse_precision": 0.9388966480446927
+        },
+        {
+          "threshold": 0.7079144716262817,
+          "llm_call_rate": 0.3439418049556717,
+          "reused": 2886,
+          "reuse_precision": 0.9369369369369369
+        },
+        {
+          "threshold": 0.7038875222206116,
+          "llm_call_rate": 0.3389406683337122,
+          "reused": 2908,
+          "reuse_precision": 0.9360385144429161
+        },
+        {
+          "threshold": 0.6998618841171265,
+          "llm_call_rate": 0.33393953171175267,
+          "reused": 2930,
+          "reuse_precision": 0.9348122866894198
+        },
+        {
+          "threshold": 0.6976083517074585,
+          "llm_call_rate": 0.3289383950897931,
+          "reused": 2952,
+          "reuse_precision": 0.9336043360433605
+        },
+        {
+          "threshold": 0.6946026086807251,
+          "llm_call_rate": 0.3239372584678336,
+          "reused": 2974,
+          "reuse_precision": 0.9324142568930733
+        },
+        {
+          "threshold": 0.6905323266983032,
+          "llm_call_rate": 0.31893612184587405,
+          "reused": 2996,
+          "reuse_precision": 0.9305740987983978
+        },
+        {
+          "threshold": 0.6879007816314697,
+          "llm_call_rate": 0.31393498522391455,
+          "reused": 3018,
+          "reuse_precision": 0.92909211398277
+        },
+        {
+          "threshold": 0.6836931705474854,
+          "llm_call_rate": 0.308933848601955,
+          "reused": 3040,
+          "reuse_precision": 0.9269736842105263
+        },
+        {
+          "threshold": 0.6796029806137085,
+          "llm_call_rate": 0.30393271197999544,
+          "reused": 3062,
+          "reuse_precision": 0.9255388634879164
+        },
+        {
+          "threshold": 0.6763080358505249,
+          "llm_call_rate": 0.29893157535803594,
+          "reused": 3084,
+          "reuse_precision": 0.9228274967574579
+        },
+        {
+          "threshold": 0.6718904972076416,
+          "llm_call_rate": 0.2939304387360764,
+          "reused": 3106,
+          "reuse_precision": 0.9204764971023824
+        },
+        {
+          "threshold": 0.6683540940284729,
+          "llm_call_rate": 0.2889293021141168,
+          "reused": 3128,
+          "reuse_precision": 0.9175191815856778
+        },
+        {
+          "threshold": 0.6634496450424194,
+          "llm_call_rate": 0.2839281654921573,
+          "reused": 3150,
+          "reuse_precision": 0.9158730158730158
+        },
+        {
+          "threshold": 0.6606917381286621,
+          "llm_call_rate": 0.27892702887019777,
+          "reused": 3172,
+          "reuse_precision": 0.9145649432534678
+        },
+        {
+          "threshold": 0.6564055681228638,
+          "llm_call_rate": 0.2739258922482382,
+          "reused": 3194,
+          "reuse_precision": 0.9123356293049468
+        },
+        {
+          "threshold": 0.6530382633209229,
+          "llm_call_rate": 0.2689247556262787,
+          "reused": 3216,
+          "reuse_precision": 0.910136815920398
+        },
+        {
+          "threshold": 0.6495057344436646,
+          "llm_call_rate": 0.26392361900431915,
+          "reused": 3238,
+          "reuse_precision": 0.9079678814082767
+        },
+        {
+          "threshold": 0.645594596862793,
+          "llm_call_rate": 0.25892248238235965,
+          "reused": 3260,
+          "reuse_precision": 0.9049079754601227
+        },
+        {
+          "threshold": 0.6429142951965332,
+          "llm_call_rate": 0.2539213457604001,
+          "reused": 3282,
+          "reuse_precision": 0.902498476538696
+        },
+        {
+          "threshold": 0.6393052935600281,
+          "llm_call_rate": 0.24892020913844057,
+          "reused": 3304,
+          "reuse_precision": 0.9001210653753027
+        },
+        {
+          "threshold": 0.6360040903091431,
+          "llm_call_rate": 0.243919072516481,
+          "reused": 3326,
+          "reuse_precision": 0.8980757666867107
+        },
+        {
+          "threshold": 0.6322593688964844,
+          "llm_call_rate": 0.23891793589452148,
+          "reused": 3348,
+          "reuse_precision": 0.8954599761051374
+        },
+        {
+          "threshold": 0.62781822681427,
+          "llm_call_rate": 0.23391679927256195,
+          "reused": 3370,
+          "reuse_precision": 0.8940652818991098
+        },
+        {
+          "threshold": 0.6247870326042175,
+          "llm_call_rate": 0.2289156626506024,
+          "reused": 3392,
+          "reuse_precision": 0.8926886792452831
+        },
+        {
+          "threshold": 0.6212209463119507,
+          "llm_call_rate": 0.22391452602864287,
+          "reused": 3414,
+          "reuse_precision": 0.8907439953134153
+        },
+        {
+          "threshold": 0.6186621189117432,
+          "llm_call_rate": 0.21891338940668334,
+          "reused": 3436,
+          "reuse_precision": 0.8873690337601863
+        },
+        {
+          "threshold": 0.6146595478057861,
+          "llm_call_rate": 0.2139122527847238,
+          "reused": 3458,
+          "reuse_precision": 0.8854829381145171
+        },
+        {
+          "threshold": 0.6107181906700134,
+          "llm_call_rate": 0.20891111616276425,
+          "reused": 3480,
+          "reuse_precision": 0.8827586206896552
+        },
+        {
+          "threshold": 0.6055611371994019,
+          "llm_call_rate": 0.20390997954080473,
+          "reused": 3502,
+          "reuse_precision": 0.8812107367218732
+        },
+        {
+          "threshold": 0.6011114716529846,
+          "llm_call_rate": 0.1989088429188452,
+          "reused": 3524,
+          "reuse_precision": 0.8788308740068105
+        },
+        {
+          "threshold": 0.5969884991645813,
+          "llm_call_rate": 0.19390770629688567,
+          "reused": 3546,
+          "reuse_precision": 0.8770445572476029
+        },
+        {
+          "threshold": 0.5915533304214478,
+          "llm_call_rate": 0.1889065696749261,
+          "reused": 3568,
+          "reuse_precision": 0.8733183856502242
+        },
+        {
+          "threshold": 0.5843586921691895,
+          "llm_call_rate": 0.18390543305296658,
+          "reused": 3590,
+          "reuse_precision": 0.8704735376044568
+        },
+        {
+          "threshold": 0.5775516033172607,
+          "llm_call_rate": 0.17890429643100705,
+          "reused": 3612,
+          "reuse_precision": 0.8682170542635659
+        },
+        {
+          "threshold": 0.5711734890937805,
+          "llm_call_rate": 0.1739031598090475,
+          "reused": 3634,
+          "reuse_precision": 0.8662630709961475
+        },
+        {
+          "threshold": 0.5648072957992554,
+          "llm_call_rate": 0.16890202318708797,
+          "reused": 3656,
+          "reuse_precision": 0.8637855579868708
+        },
+        {
+          "threshold": 0.5595849752426147,
+          "llm_call_rate": 0.16390088656512844,
+          "reused": 3678,
+          "reuse_precision": 0.8626971179989125
+        },
+        {
+          "threshold": 0.553775429725647,
+          "llm_call_rate": 0.1588997499431689,
+          "reused": 3700,
+          "reuse_precision": 0.8597297297297297
+        },
+        {
+          "threshold": 0.5488753914833069,
+          "llm_call_rate": 0.15389861332120935,
+          "reused": 3722,
+          "reuse_precision": 0.8567974207415368
+        },
+        {
+          "threshold": 0.542849063873291,
+          "llm_call_rate": 0.14889747669924983,
+          "reused": 3744,
+          "reuse_precision": 0.8536324786324786
+        },
+        {
+          "threshold": 0.5376071929931641,
+          "llm_call_rate": 0.1438963400772903,
+          "reused": 3766,
+          "reuse_precision": 0.8499734466277217
+        },
+        {
+          "threshold": 0.53291916847229,
+          "llm_call_rate": 0.13889520345533077,
+          "reused": 3788,
+          "reuse_precision": 0.8471488912354804
+        },
+        {
+          "threshold": 0.526543140411377,
+          "llm_call_rate": 0.1338940668333712,
+          "reused": 3810,
+          "reuse_precision": 0.8440944881889764
+        },
+        {
+          "threshold": 0.520954430103302,
+          "llm_call_rate": 0.12889293021141168,
+          "reused": 3832,
+          "reuse_precision": 0.8413361169102297
+        },
+        {
+          "threshold": 0.5148000121116638,
+          "llm_call_rate": 0.12389179358945215,
+          "reused": 3854,
+          "reuse_precision": 0.8386092371562014
+        },
+        {
+          "threshold": 0.507831335067749,
+          "llm_call_rate": 0.11889065696749261,
+          "reused": 3876,
+          "reuse_precision": 0.8353973168214655
+        },
+        {
+          "threshold": 0.4996877908706665,
+          "llm_call_rate": 0.11388952034553308,
+          "reused": 3898,
+          "reuse_precision": 0.8327347357619292
+        },
+        {
+          "threshold": 0.4908822774887085,
+          "llm_call_rate": 0.10888838372357354,
+          "reused": 3920,
+          "reuse_precision": 0.8293367346938776
+        },
+        {
+          "threshold": 0.48490381240844727,
+          "llm_call_rate": 0.103887247101614,
+          "reused": 3942,
+          "reuse_precision": 0.8262303399289701
+        },
+        {
+          "threshold": 0.47930672764778137,
+          "llm_call_rate": 0.09888611047965447,
+          "reused": 3964,
+          "reuse_precision": 0.8226538849646822
+        },
+        {
+          "threshold": 0.4737982153892517,
+          "llm_call_rate": 0.09388497385769493,
+          "reused": 3986,
+          "reuse_precision": 0.8193677872553938
+        },
+        {
+          "threshold": 0.4651125967502594,
+          "llm_call_rate": 0.0888838372357354,
+          "reused": 4008,
+          "reuse_precision": 0.8161177644710579
+        },
+        {
+          "threshold": 0.4588448107242584,
+          "llm_call_rate": 0.08388270061377585,
+          "reused": 4030,
+          "reuse_precision": 0.8121588089330025
+        },
+        {
+          "threshold": 0.4501221179962158,
+          "llm_call_rate": 0.07888156399181633,
+          "reused": 4052,
+          "reuse_precision": 0.8082428430404739
+        },
+        {
+          "threshold": 0.4426007568836212,
+          "llm_call_rate": 0.07388042736985678,
+          "reused": 4074,
+          "reuse_precision": 0.8043691703485518
+        },
+        {
+          "threshold": 0.43308937549591064,
+          "llm_call_rate": 0.06887929074789725,
+          "reused": 4096,
+          "reuse_precision": 0.80029296875
+        },
+        {
+          "threshold": 0.427104115486145,
+          "llm_call_rate": 0.06387815412593771,
+          "reused": 4118,
+          "reuse_precision": 0.7967459932005828
+        },
+        {
+          "threshold": 0.4205409288406372,
+          "llm_call_rate": 0.058877017503978175,
+          "reused": 4140,
+          "reuse_precision": 0.792512077294686
+        },
+        {
+          "threshold": 0.4134405255317688,
+          "llm_call_rate": 0.05387588088201864,
+          "reused": 4162,
+          "reuse_precision": 0.7885631907736665
+        },
+        {
+          "threshold": 0.4054834842681885,
+          "llm_call_rate": 0.048874744260059104,
+          "reused": 4184,
+          "reuse_precision": 0.7844168260038241
+        },
+        {
+          "threshold": 0.39731624722480774,
+          "llm_call_rate": 0.04387360763809957,
+          "reused": 4206,
+          "reuse_precision": 0.7805515929624346
+        },
+        {
+          "threshold": 0.38779887557029724,
+          "llm_call_rate": 0.03887247101614003,
+          "reused": 4228,
+          "reuse_precision": 0.7767265846736046
+        },
+        {
+          "threshold": 0.37961262464523315,
+          "llm_call_rate": 0.0338713343941805,
+          "reused": 4250,
+          "reuse_precision": 0.7731764705882352
+        },
+        {
+          "threshold": 0.3699222207069397,
+          "llm_call_rate": 0.02887019777222096,
+          "reused": 4272,
+          "reuse_precision": 0.7694288389513109
+        },
+        {
+          "threshold": 0.3577383756637573,
+          "llm_call_rate": 0.023869061150261422,
+          "reused": 4294,
+          "reuse_precision": 0.7657196087564043
+        },
+        {
+          "threshold": 0.346746027469635,
+          "llm_call_rate": 0.018867924528301886,
+          "reused": 4316,
+          "reuse_precision": 0.7620481927710844
+        },
+        {
+          "threshold": 0.33341366052627563,
+          "llm_call_rate": 0.01386678790634235,
+          "reused": 4338,
+          "reuse_precision": 0.7588750576302443
+        },
+        {
+          "threshold": 0.3190523386001587,
+          "llm_call_rate": 0.008865651284382815,
+          "reused": 4360,
+          "reuse_precision": 0.7555045871559632
+        },
+        {
+          "threshold": 0.29837095737457275,
+          "llm_call_rate": 0.003864514662423278,
+          "reused": 4382,
+          "reuse_precision": 0.7519397535371977
+        },
+        {
+          "threshold": 0.2201462984085083,
+          "llm_call_rate": 0.0,
+          "reused": 4399,
+          "reuse_precision": 0.7490338713343941
+        }
+      ],
+      "hybrid_rrf": [
+        {
+          "threshold": 1.0,
+          "llm_call_rate": 0.7472152761991362,
+          "reused": 1112,
+          "reuse_precision": 0.9046762589928058
+        },
+        {
+          "threshold": 0.9919354838709679,
+          "llm_call_rate": 0.5762673334848829,
+          "reused": 1864,
+          "reuse_precision": 0.8857296137339056
+        },
+        {
+          "threshold": 0.9841269841269842,
+          "llm_call_rate": 0.4946578767901796,
+          "reused": 2223,
+          "reuse_precision": 0.880791722896986
+        },
+        {
+          "threshold": 0.9838709677419354,
+          "llm_call_rate": 0.4662423278017731,
+          "reused": 2348,
+          "reuse_precision": 0.8781942078364565
+        },
+        {
+          "threshold": 0.9765625000000001,
+          "llm_call_rate": 0.4141850420550125,
+          "reused": 2577,
+          "reuse_precision": 0.8754365541327125
+        },
+        {
+          "threshold": 0.9760624679979518,
+          "llm_call_rate": 0.3816776540122755,
+          "reused": 2720,
+          "reuse_precision": 0.8738970588235294
+        },
+        {
+          "threshold": 0.9692307692307693,
+          "llm_call_rate": 0.345987724482837,
+          "reused": 2877,
+          "reuse_precision": 0.8713938129996525
+        },
+        {
+          "threshold": 0.9684979838709676,
+          "llm_call_rate": 0.32507388042736984,
+          "reused": 2969,
+          "reuse_precision": 0.868979454361738
+        },
+        {
+          "threshold": 0.9682539682539681,
+          "llm_call_rate": 0.3168902023187088,
+          "reused": 3005,
+          "reuse_precision": 0.8668885191347754
+        },
+        {
+          "threshold": 0.9621212121212123,
+          "llm_call_rate": 0.2966583314389634,
+          "reused": 3094,
+          "reuse_precision": 0.8616677440206852
+        },
+        {
+          "threshold": 0.961166253101737,
+          "llm_call_rate": 0.28688338258695156,
+          "reused": 3137,
+          "reuse_precision": 0.8597386037615556
+        },
+        {
+          "threshold": 0.9606894841269841,
+          "llm_call_rate": 0.275517162991589,
+          "reused": 3187,
+          "reuse_precision": 0.8578600564794477
+        },
+        {
+          "threshold": 0.9552238805970148,
+          "llm_call_rate": 0.2582405092066379,
+          "reused": 3263,
+          "reuse_precision": 0.8535090407600368
+        },
+        {
+          "threshold": 0.9540566959921798,
+          "llm_call_rate": 0.2473289383950898,
+          "reused": 3311,
+          "reuse_precision": 0.8511023859861069
+        },
+        {
+          "threshold": 0.9533577533577533,
+          "llm_call_rate": 0.24187315298931575,
+          "reused": 3335,
+          "reuse_precision": 0.8497751124437781
+        },
+        {
+          "threshold": 0.9485294117647058,
+          "llm_call_rate": 0.22573312116390087,
+          "reused": 3406,
+          "reuse_precision": 0.8479154433352907
+        },
+        {
+          "threshold": 0.9471593644679827,
+          "llm_call_rate": 0.2191407137985906,
+          "reused": 3435,
+          "reuse_precision": 0.8457059679767104
+        },
+        {
+          "threshold": 0.9462481962481962,
+          "llm_call_rate": 0.2139122527847238,
+          "reused": 3458,
+          "reuse_precision": 0.8447079236552921
+        },
+        {
+          "threshold": 0.9457932692307692,
+          "llm_call_rate": 0.20754716981132076,
+          "reused": 3486,
+          "reuse_precision": 0.8430866322432587
+        },
+        {
+          "threshold": 0.9420289855072463,
+          "llm_call_rate": 0.1989088429188452,
+          "reused": 3524,
+          "reuse_precision": 0.8416572077185017
+        },
+        {
+          "threshold": 0.9404648956356736,
+          "llm_call_rate": 0.1927710843373494,
+          "reused": 3551,
+          "reuse_precision": 0.8408898901717826
+        },
+        {
+          "threshold": 0.938683712121212,
+          "llm_call_rate": 0.18390543305296658,
+          "reused": 3590,
+          "reuse_precision": 0.8384401114206128
+        },
+        {
+          "threshold": 0.9357142857142857,
+          "llm_call_rate": 0.17822232325528528,
+          "reused": 3615,
+          "reuse_precision": 0.8376210235131397
+        },
+        {
+          "threshold": 0.9326563958916899,
+          "llm_call_rate": 0.16822005001136622,
+          "reused": 3659,
+          "reuse_precision": 0.8357474719868817
+        },
+        {
+          "threshold": 0.9313519813519814,
+          "llm_call_rate": 0.16140031825414866,
+          "reused": 3689,
+          "reuse_precision": 0.8341013824884793
+        },
+        {
+          "threshold": 0.9276497695852534,
+          "llm_call_rate": 0.15435326210502387,
+          "reused": 3720,
+          "reuse_precision": 0.8325268817204301
+        },
+        {
+          "threshold": 0.9244546498277841,
+          "llm_call_rate": 0.14685155717208456,
+          "reused": 3753,
+          "reuse_precision": 0.8308020250466294
+        },
+        {
+          "threshold": 0.9215129486597001,
+          "llm_call_rate": 0.13934985223914526,
+          "reused": 3786,
+          "reuse_precision": 0.8293713681986266
+        },
+        {
+          "threshold": 0.9178082191780822,
+          "llm_call_rate": 0.13275744487383495,
+          "reused": 3815,
+          "reuse_precision": 0.8277850589777195
+        },
+        {
+          "threshold": 0.9155465949820788,
+          "llm_call_rate": 0.12684701068424642,
+          "reused": 3841,
+          "reuse_precision": 0.826607654256704
+        },
+        {
+          "threshold": 0.9112597547380157,
+          "llm_call_rate": 0.12116390088656513,
+          "reused": 3866,
+          "reuse_precision": 0.8254009311950337
+        },
+        {
+          "threshold": 0.9077380952380951,
+          "llm_call_rate": 0.11525346669697659,
+          "reused": 3892,
+          "reuse_precision": 0.8242548818088387
+        },
+        {
+          "threshold": 0.9049450549450548,
+          "llm_call_rate": 0.1091157081154808,
+          "reused": 3919,
+          "reuse_precision": 0.8224036744067365
+        },
+        {
+          "threshold": 0.9013157894736842,
+          "llm_call_rate": 0.103887247101614,
+          "reused": 3942,
+          "reuse_precision": 0.8203957382039574
+        },
+        {
+          "threshold": 0.8972528661042612,
+          "llm_call_rate": 0.09888611047965447,
+          "reused": 3964,
+          "reuse_precision": 0.8183652875882946
+        },
+        {
+          "threshold": 0.891025641025641,
+          "llm_call_rate": 0.09320300068197318,
+          "reused": 3989,
+          "reuse_precision": 0.8159939834544999
+        },
+        {
+          "threshold": 0.8860759493670887,
+          "llm_call_rate": 0.08820186406001364,
+          "reused": 4011,
+          "reuse_precision": 0.8135128396908502
+        },
+        {
+          "threshold": 0.88125,
+          "llm_call_rate": 0.08297340304614685,
+          "reused": 4034,
+          "reuse_precision": 0.8106098165592464
+        },
+        {
+          "threshold": 0.8742833742833743,
+          "llm_call_rate": 0.07797226642418731,
+          "reused": 4056,
+          "reuse_precision": 0.8091715976331361
+        },
+        {
+          "threshold": 0.8674698795180723,
+          "llm_call_rate": 0.07228915662650602,
+          "reused": 4081,
+          "reuse_precision": 0.8078902229845626
+        },
+        {
+          "threshold": 0.8588235294117647,
+          "llm_call_rate": 0.06728802000454649,
+          "reused": 4103,
+          "reuse_precision": 0.8047769924445528
+        },
+        {
+          "threshold": 0.8486956521739131,
+          "llm_call_rate": 0.06228688338258695,
+          "reused": 4125,
+          "reuse_precision": 0.8021818181818182
+        },
+        {
+          "threshold": 0.8367006487488415,
+          "llm_call_rate": 0.057285746760627414,
+          "reused": 4147,
+          "reuse_precision": 0.7996141789245238
+        },
+        {
+          "threshold": 0.8271372126436781,
+          "llm_call_rate": 0.05228461013866788,
+          "reused": 4169,
+          "reuse_precision": 0.7965939074118493
+        },
+        {
+          "threshold": 0.8167723749119098,
+          "llm_call_rate": 0.04728347351670834,
+          "reused": 4191,
+          "reuse_precision": 0.7938439513242663
+        },
+        {
+          "threshold": 0.8031878031878031,
+          "llm_call_rate": 0.042282336894748807,
+          "reused": 4213,
+          "reuse_precision": 0.7908853548540232
+        },
+        {
+          "threshold": 0.7877358490566038,
+          "llm_call_rate": 0.03728120027278927,
+          "reused": 4235,
+          "reuse_precision": 0.7877213695395514
+        },
+        {
+          "threshold": 0.7724593819687798,
+          "llm_call_rate": 0.032280063650829735,
+          "reused": 4257,
+          "reuse_precision": 0.7848249941273198
+        },
+        {
+          "threshold": 0.7532534753031647,
+          "llm_call_rate": 0.0272789270288702,
+          "reused": 4279,
+          "reuse_precision": 0.7810236036457117
+        },
+        {
+          "threshold": 0.7276119402985075,
+          "llm_call_rate": 0.02227779040691066,
+          "reused": 4301,
+          "reuse_precision": 0.7777261102069286
+        },
+        {
+          "threshold": 0.6952688172043011,
+          "llm_call_rate": 0.017276653784951124,
+          "reused": 4323,
+          "reuse_precision": 0.7744621790423317
+        },
+        {
+          "threshold": 0.6495119787045253,
+          "llm_call_rate": 0.012275517162991589,
+          "reused": 4345,
+          "reuse_precision": 0.7705408515535098
+        },
+        {
+          "threshold": 0.5469785575048733,
+          "llm_call_rate": 0.007274380541032053,
+          "reused": 4367,
+          "reuse_precision": 0.766888023814976
+        },
+        {
+          "threshold": 0.5,
+          "llm_call_rate": 0.0,
+          "reused": 4399,
+          "reuse_precision": 0.7622186860650147
+        }
+      ],
+      "hybrid_weighted": [
+        {
+          "threshold": 0.8440592780796965,
+          "llm_call_rate": 0.9997726756080928,
+          "reused": 1,
+          "reuse_precision": 1.0
+        },
+        {
+          "threshold": 0.7697022988375184,
+          "llm_call_rate": 0.9947715389861332,
+          "reused": 23,
+          "reuse_precision": 0.8695652173913043
+        },
+        {
+          "threshold": 0.7490357600312076,
+          "llm_call_rate": 0.9897704023641737,
+          "reused": 45,
+          "reuse_precision": 0.9333333333333333
+        },
+        {
+          "threshold": 0.7394850614916844,
+          "llm_call_rate": 0.9847692657422141,
+          "reused": 67,
+          "reuse_precision": 0.9402985074626866
+        },
+        {
+          "threshold": 0.7328042899038922,
+          "llm_call_rate": 0.9797681291202546,
+          "reused": 89,
+          "reuse_precision": 0.9438202247191011
+        },
+        {
+          "threshold": 0.7250279410880014,
+          "llm_call_rate": 0.974766992498295,
+          "reused": 111,
+          "reuse_precision": 0.954954954954955
+        },
+        {
+          "threshold": 0.7190518005888864,
+          "llm_call_rate": 0.9697658558763356,
+          "reused": 133,
+          "reuse_precision": 0.9624060150375939
+        },
+        {
+          "threshold": 0.7151030353929473,
+          "llm_call_rate": 0.964764719254376,
+          "reused": 155,
+          "reuse_precision": 0.967741935483871
+        },
+        {
+          "threshold": 0.7128605332770623,
+          "llm_call_rate": 0.9597635826324165,
+          "reused": 177,
+          "reuse_precision": 0.9661016949152542
+        },
+        {
+          "threshold": 0.7099852432659175,
+          "llm_call_rate": 0.9547624460104569,
+          "reused": 199,
+          "reuse_precision": 0.9698492462311558
+        },
+        {
+          "threshold": 0.7061944819297233,
+          "llm_call_rate": 0.9497613093884973,
+          "reused": 221,
+          "reuse_precision": 0.9683257918552036
+        },
+        {
+          "threshold": 0.7039451717805494,
+          "llm_call_rate": 0.9447601727665379,
+          "reused": 243,
+          "reuse_precision": 0.9588477366255144
+        },
+        {
+          "threshold": 0.7007222823526336,
+          "llm_call_rate": 0.9397590361445783,
+          "reused": 265,
+          "reuse_precision": 0.9622641509433962
+        },
+        {
+          "threshold": 0.6967405525051953,
+          "llm_call_rate": 0.9347578995226188,
+          "reused": 287,
+          "reuse_precision": 0.9651567944250871
+        },
+        {
+          "threshold": 0.6932526053004283,
+          "llm_call_rate": 0.9297567629006592,
+          "reused": 309,
+          "reuse_precision": 0.9644012944983819
+        },
+        {
+          "threshold": 0.6900611113655981,
+          "llm_call_rate": 0.9247556262786997,
+          "reused": 331,
+          "reuse_precision": 0.9607250755287009
+        },
+        {
+          "threshold": 0.6875763162066894,
+          "llm_call_rate": 0.9197544896567401,
+          "reused": 353,
+          "reuse_precision": 0.9631728045325779
+        },
+        {
+          "threshold": 0.6851544170185737,
+          "llm_call_rate": 0.9147533530347807,
+          "reused": 375,
+          "reuse_precision": 0.9653333333333334
+        },
+        {
+          "threshold": 0.683374596238965,
+          "llm_call_rate": 0.9097522164128211,
+          "reused": 397,
+          "reuse_precision": 0.9672544080604534
+        },
+        {
+          "threshold": 0.6806466367988007,
+          "llm_call_rate": 0.9047510797908616,
+          "reused": 419,
+          "reuse_precision": 0.9665871121718377
+        },
+        {
+          "threshold": 0.6777259461309386,
+          "llm_call_rate": 0.899749943168902,
+          "reused": 441,
+          "reuse_precision": 0.9682539682539683
+        },
+        {
+          "threshold": 0.6746135981644885,
+          "llm_call_rate": 0.8947488065469424,
+          "reused": 463,
+          "reuse_precision": 0.9676025917926566
+        },
+        {
+          "threshold": 0.6731676245212582,
+          "llm_call_rate": 0.889747669924983,
+          "reused": 485,
+          "reuse_precision": 0.9690721649484536
+        },
+        {
+          "threshold": 0.670872882904074,
+          "llm_call_rate": 0.8847465333030234,
+          "reused": 507,
+          "reuse_precision": 0.9704142011834319
+        },
+        {
+          "threshold": 0.66856916589219,
+          "llm_call_rate": 0.8797453966810639,
+          "reused": 529,
+          "reuse_precision": 0.9716446124763705
+        },
+        {
+          "threshold": 0.6658550952165245,
+          "llm_call_rate": 0.8747442600591043,
+          "reused": 551,
+          "reuse_precision": 0.9727767695099818
+        },
+        {
+          "threshold": 0.6635983374486952,
+          "llm_call_rate": 0.8697431234371448,
+          "reused": 573,
+          "reuse_precision": 0.9738219895287958
+        },
+        {
+          "threshold": 0.6610112932133483,
+          "llm_call_rate": 0.8647419868151852,
+          "reused": 595,
+          "reuse_precision": 0.9747899159663865
+        },
+        {
+          "threshold": 0.6593728183648853,
+          "llm_call_rate": 0.8597408501932258,
+          "reused": 617,
+          "reuse_precision": 0.9740680713128039
+        },
+        {
+          "threshold": 0.6568365227656563,
+          "llm_call_rate": 0.8547397135712662,
+          "reused": 639,
+          "reuse_precision": 0.974960876369327
+        },
+        {
+          "threshold": 0.654764346141629,
+          "llm_call_rate": 0.8497385769493067,
+          "reused": 661,
+          "reuse_precision": 0.9742813918305597
+        },
+        {
+          "threshold": 0.6528428949058993,
+          "llm_call_rate": 0.8447374403273471,
+          "reused": 683,
+          "reuse_precision": 0.9751098096632503
+        },
+        {
+          "threshold": 0.6502124021060617,
+          "llm_call_rate": 0.8397363037053875,
+          "reused": 705,
+          "reuse_precision": 0.975886524822695
+        },
+        {
+          "threshold": 0.6485360151773162,
+          "llm_call_rate": 0.8347351670834281,
+          "reused": 727,
+          "reuse_precision": 0.9752407152682255
+        },
+        {
+          "threshold": 0.6460837508894791,
+          "llm_call_rate": 0.8297340304614685,
+          "reused": 749,
+          "reuse_precision": 0.9759679572763685
+        },
+        {
+          "threshold": 0.6440627243746652,
+          "llm_call_rate": 0.824732893839509,
+          "reused": 771,
+          "reuse_precision": 0.9753566796368353
+        },
+        {
+          "threshold": 0.6414538459013865,
+          "llm_call_rate": 0.8197317572175494,
+          "reused": 793,
+          "reuse_precision": 0.9747793190416141
+        },
+        {
+          "threshold": 0.639722162364198,
+          "llm_call_rate": 0.8147306205955899,
+          "reused": 815,
+          "reuse_precision": 0.9754601226993865
+        },
+        {
+          "threshold": 0.6384853805407326,
+          "llm_call_rate": 0.8097294839736303,
+          "reused": 837,
+          "reuse_precision": 0.973715651135006
+        },
+        {
+          "threshold": 0.6357649424948143,
+          "llm_call_rate": 0.8047283473516709,
+          "reused": 859,
+          "reuse_precision": 0.9732246798603027
+        },
+        {
+          "threshold": 0.6340823155168626,
+          "llm_call_rate": 0.7997272107297113,
+          "reused": 881,
+          "reuse_precision": 0.9727582292849035
+        },
+        {
+          "threshold": 0.6317510461727869,
+          "llm_call_rate": 0.7947260741077518,
+          "reused": 903,
+          "reuse_precision": 0.973421926910299
+        },
+        {
+          "threshold": 0.6294898477451338,
+          "llm_call_rate": 0.7897249374857922,
+          "reused": 925,
+          "reuse_precision": 0.9718918918918918
+        },
+        {
+          "threshold": 0.6274380257623002,
+          "llm_call_rate": 0.7847238008638326,
+          "reused": 947,
+          "reuse_precision": 0.9714889123548046
+        },
+        {
+          "threshold": 0.6259073408272386,
+          "llm_call_rate": 0.7797226642418732,
+          "reused": 969,
+          "reuse_precision": 0.9721362229102167
+        },
+        {
+          "threshold": 0.6232502954881267,
+          "llm_call_rate": 0.7747215276199136,
+          "reused": 991,
+          "reuse_precision": 0.9717457114026236
+        },
+        {
+          "threshold": 0.6216417351521641,
+          "llm_call_rate": 0.7697203909979541,
+          "reused": 1013,
+          "reuse_precision": 0.9723593287265548
+        },
+        {
+          "threshold": 0.6200429718179387,
+          "llm_call_rate": 0.7647192543759945,
+          "reused": 1035,
+          "reuse_precision": 0.9729468599033816
+        },
+        {
+          "threshold": 0.6183733215134813,
+          "llm_call_rate": 0.759718117754035,
+          "reused": 1057,
+          "reuse_precision": 0.9735099337748344
+        },
+        {
+          "threshold": 0.6163932097161373,
+          "llm_call_rate": 0.7547169811320755,
+          "reused": 1079,
+          "reuse_precision": 0.9731232622798888
+        },
+        {
+          "threshold": 0.6150336598319903,
+          "llm_call_rate": 0.749715844510116,
+          "reused": 1101,
+          "reuse_precision": 0.9736603088101726
+        },
+        {
+          "threshold": 0.6130809890973423,
+          "llm_call_rate": 0.7447147078881564,
+          "reused": 1123,
+          "reuse_precision": 0.9741763134461264
+        },
+        {
+          "threshold": 0.6113405052273344,
+          "llm_call_rate": 0.7397135712661969,
+          "reused": 1145,
+          "reuse_precision": 0.9746724890829694
+        },
+        {
+          "threshold": 0.6099637860731894,
+          "llm_call_rate": 0.7347124346442373,
+          "reused": 1167,
+          "reuse_precision": 0.9751499571550986
+        },
+        {
+          "threshold": 0.6071843320309911,
+          "llm_call_rate": 0.7297112980222777,
+          "reused": 1189,
+          "reuse_precision": 0.975609756097561
+        },
+        {
+          "threshold": 0.6057219294306944,
+          "llm_call_rate": 0.7247101614003183,
+          "reused": 1211,
+          "reuse_precision": 0.9752270850536746
+        },
+        {
+          "threshold": 0.6046788404992496,
+          "llm_call_rate": 0.7197090247783587,
+          "reused": 1233,
+          "reuse_precision": 0.975669099756691
+        },
+        {
+          "threshold": 0.6022356200120935,
+          "llm_call_rate": 0.7147078881563992,
+          "reused": 1255,
+          "reuse_precision": 0.9752988047808765
+        },
+        {
+          "threshold": 0.6003691858593607,
+          "llm_call_rate": 0.7097067515344396,
+          "reused": 1277,
+          "reuse_precision": 0.975724353954581
+        },
+        {
+          "threshold": 0.5980168376428349,
+          "llm_call_rate": 0.7047056149124801,
+          "reused": 1299,
+          "reuse_precision": 0.9753656658968437
+        },
+        {
+          "threshold": 0.5966260828569916,
+          "llm_call_rate": 0.6997044782905206,
+          "reused": 1321,
+          "reuse_precision": 0.975775927327782
+        },
+        {
+          "threshold": 0.5954056778217792,
+          "llm_call_rate": 0.6947033416685611,
+          "reused": 1343,
+          "reuse_precision": 0.9761727475800447
+        },
+        {
+          "threshold": 0.5940040323058255,
+          "llm_call_rate": 0.6897022050466015,
+          "reused": 1365,
+          "reuse_precision": 0.9750915750915751
+        },
+        {
+          "threshold": 0.5923078891638237,
+          "llm_call_rate": 0.684701068424642,
+          "reused": 1387,
+          "reuse_precision": 0.9747656813266041
+        },
+        {
+          "threshold": 0.5904259218748567,
+          "llm_call_rate": 0.6796999318026824,
+          "reused": 1409,
+          "reuse_precision": 0.9751596877217885
+        },
+        {
+          "threshold": 0.588593008187371,
+          "llm_call_rate": 0.6746987951807228,
+          "reused": 1431,
+          "reuse_precision": 0.9755415793151643
+        },
+        {
+          "threshold": 0.5874441701085676,
+          "llm_call_rate": 0.6696976585587634,
+          "reused": 1453,
+          "reuse_precision": 0.9759119064005506
+        },
+        {
+          "threshold": 0.5864702569407925,
+          "llm_call_rate": 0.6646965219368038,
+          "reused": 1475,
+          "reuse_precision": 0.976271186440678
+        },
+        {
+          "threshold": 0.5838043758631715,
+          "llm_call_rate": 0.6596953853148443,
+          "reused": 1497,
+          "reuse_precision": 0.9759519038076152
+        },
+        {
+          "threshold": 0.5819460255164002,
+          "llm_call_rate": 0.6546942486928847,
+          "reused": 1519,
+          "reuse_precision": 0.9749835418038183
+        },
+        {
+          "threshold": 0.579743862848155,
+          "llm_call_rate": 0.6496931120709252,
+          "reused": 1541,
+          "reuse_precision": 0.9746917585983128
+        },
+        {
+          "threshold": 0.5783579033508804,
+          "llm_call_rate": 0.6446919754489657,
+          "reused": 1563,
+          "reuse_precision": 0.9750479846449136
+        },
+        {
+          "threshold": 0.5765886387695783,
+          "llm_call_rate": 0.6396908388270062,
+          "reused": 1585,
+          "reuse_precision": 0.9753943217665615
+        },
+        {
+          "threshold": 0.5744530408180586,
+          "llm_call_rate": 0.6346897022050466,
+          "reused": 1607,
+          "reuse_precision": 0.9738643434971997
+        },
+        {
+          "threshold": 0.5726802309255247,
+          "llm_call_rate": 0.6296885655830871,
+          "reused": 1629,
+          "reuse_precision": 0.9736034376918354
+        },
+        {
+          "threshold": 0.5706182688974379,
+          "llm_call_rate": 0.6246874289611275,
+          "reused": 1651,
+          "reuse_precision": 0.9733494851605088
+        },
+        {
+          "threshold": 0.5688797824814835,
+          "llm_call_rate": 0.6196862923391679,
+          "reused": 1673,
+          "reuse_precision": 0.9731022115959355
+        },
+        {
+          "threshold": 0.5664889428606822,
+          "llm_call_rate": 0.6146851557172085,
+          "reused": 1695,
+          "reuse_precision": 0.9734513274336283
+        },
+        {
+          "threshold": 0.5647687288553165,
+          "llm_call_rate": 0.6096840190952489,
+          "reused": 1717,
+          "reuse_precision": 0.9720442632498544
+        },
+        {
+          "threshold": 0.5629826384031102,
+          "llm_call_rate": 0.6046828824732894,
+          "reused": 1739,
+          "reuse_precision": 0.9718228867165037
+        },
+        {
+          "threshold": 0.5605757822587638,
+          "llm_call_rate": 0.5996817458513298,
+          "reused": 1761,
+          "reuse_precision": 0.9710391822827938
+        },
+        {
+          "threshold": 0.5579950803001509,
+          "llm_call_rate": 0.5946806092293703,
+          "reused": 1783,
+          "reuse_precision": 0.9708356702187325
+        },
+        {
+          "threshold": 0.5565595294682276,
+          "llm_call_rate": 0.5896794726074108,
+          "reused": 1805,
+          "reuse_precision": 0.9706371191135734
+        },
+        {
+          "threshold": 0.5547771942842906,
+          "llm_call_rate": 0.5846783359854513,
+          "reused": 1827,
+          "reuse_precision": 0.9688013136288999
+        },
+        {
+          "threshold": 0.5529629584684711,
+          "llm_call_rate": 0.5796771993634917,
+          "reused": 1849,
+          "reuse_precision": 0.9691725256895619
+        },
+        {
+          "threshold": 0.5505777008307295,
+          "llm_call_rate": 0.5746760627415322,
+          "reused": 1871,
+          "reuse_precision": 0.9679315873864244
+        },
+        {
+          "threshold": 0.5483830930216129,
+          "llm_call_rate": 0.5696749261195726,
+          "reused": 1893,
+          "reuse_precision": 0.9683042789223455
+        },
+        {
+          "threshold": 0.5467015887425037,
+          "llm_call_rate": 0.564673789497613,
+          "reused": 1915,
+          "reuse_precision": 0.9665796344647519
+        },
+        {
+          "threshold": 0.5444898641766168,
+          "llm_call_rate": 0.5596726528756536,
+          "reused": 1937,
+          "reuse_precision": 0.966959215281363
+        },
+        {
+          "threshold": 0.5418095277495433,
+          "llm_call_rate": 0.554671516253694,
+          "reused": 1959,
+          "reuse_precision": 0.9663093415007658
+        },
+        {
+          "threshold": 0.5392867946052444,
+          "llm_call_rate": 0.5496703796317345,
+          "reused": 1981,
+          "reuse_precision": 0.9661786976274609
+        },
+        {
+          "threshold": 0.5373196046216459,
+          "llm_call_rate": 0.5446692430097749,
+          "reused": 2003,
+          "reuse_precision": 0.964553170244633
+        },
+        {
+          "threshold": 0.5354972149724458,
+          "llm_call_rate": 0.5396681063878154,
+          "reused": 2025,
+          "reuse_precision": 0.9634567901234568
+        },
+        {
+          "threshold": 0.5329253771520179,
+          "llm_call_rate": 0.5346669697658559,
+          "reused": 2047,
+          "reuse_precision": 0.9633610161211529
+        },
+        {
+          "threshold": 0.5299128557963819,
+          "llm_call_rate": 0.5296658331438964,
+          "reused": 2069,
+          "reuse_precision": 0.9627839536007733
+        },
+        {
+          "threshold": 0.5274135166233462,
+          "llm_call_rate": 0.5246646965219368,
+          "reused": 2091,
+          "reuse_precision": 0.9626972740315638
+        },
+        {
+          "threshold": 0.5250808138795651,
+          "llm_call_rate": 0.5196635598999773,
+          "reused": 2113,
+          "reuse_precision": 0.9630856601987695
+        },
+        {
+          "threshold": 0.5227933074417326,
+          "llm_call_rate": 0.5146624232780177,
+          "reused": 2135,
+          "reuse_precision": 0.9629976580796253
+        },
+        {
+          "threshold": 0.5212603604741635,
+          "llm_call_rate": 0.5096612866560581,
+          "reused": 2157,
+          "reuse_precision": 0.9629114510894762
+        },
+        {
+          "threshold": 0.5197636324857577,
+          "llm_call_rate": 0.5046601500340987,
+          "reused": 2179,
+          "reuse_precision": 0.9614502065167508
+        },
+        {
+          "threshold": 0.5175877874538546,
+          "llm_call_rate": 0.49965901341213914,
+          "reused": 2201,
+          "reuse_precision": 0.9613811903680145
+        },
+        {
+          "threshold": 0.5158549541524714,
+          "llm_call_rate": 0.4946578767901796,
+          "reused": 2223,
+          "reuse_precision": 0.9604138551506972
+        },
+        {
+          "threshold": 0.5141412879938452,
+          "llm_call_rate": 0.48965674016822003,
+          "reused": 2245,
+          "reuse_precision": 0.9590200445434298
+        },
+        {
+          "threshold": 0.5122042750514259,
+          "llm_call_rate": 0.4846556035462605,
+          "reused": 2267,
+          "reuse_precision": 0.9558888398764888
+        },
+        {
+          "threshold": 0.5096065056739414,
+          "llm_call_rate": 0.47965446692430097,
+          "reused": 2289,
+          "reuse_precision": 0.9545653123634775
+        },
+        {
+          "threshold": 0.5077983129618858,
+          "llm_call_rate": 0.4746533303023414,
+          "reused": 2311,
+          "reuse_precision": 0.9536996971008221
+        },
+        {
+          "threshold": 0.5064680543179367,
+          "llm_call_rate": 0.4696521936803819,
+          "reused": 2333,
+          "reuse_precision": 0.9532790398628376
+        },
+        {
+          "threshold": 0.5042848372494523,
+          "llm_call_rate": 0.46465105705842236,
+          "reused": 2355,
+          "reuse_precision": 0.9520169851380043
+        },
+        {
+          "threshold": 0.5014015486212673,
+          "llm_call_rate": 0.45964992043646286,
+          "reused": 2377,
+          "reuse_precision": 0.950357593605385
+        },
+        {
+          "threshold": 0.49974335197611086,
+          "llm_call_rate": 0.4546487838145033,
+          "reused": 2399,
+          "reuse_precision": 0.9491454772822009
+        },
+        {
+          "threshold": 0.4980262702226111,
+          "llm_call_rate": 0.44964764719254374,
+          "reused": 2421,
+          "reuse_precision": 0.9479553903345725
+        },
+        {
+          "threshold": 0.49642183550442387,
+          "llm_call_rate": 0.44464651057058424,
+          "reused": 2443,
+          "reuse_precision": 0.9467867376176832
+        },
+        {
+          "threshold": 0.4941866328126771,
+          "llm_call_rate": 0.4396453739486247,
+          "reused": 2465,
+          "reuse_precision": 0.9456389452332657
+        },
+        {
+          "threshold": 0.49249479925834033,
+          "llm_call_rate": 0.43464423732666513,
+          "reused": 2487,
+          "reuse_precision": 0.9449135504624046
+        },
+        {
+          "threshold": 0.48961578207441675,
+          "llm_call_rate": 0.4296431007047056,
+          "reused": 2509,
+          "reuse_precision": 0.9442008768433638
+        },
+        {
+          "threshold": 0.4874266085968548,
+          "llm_call_rate": 0.42464196408274607,
+          "reused": 2531,
+          "reuse_precision": 0.9438956934018174
+        },
+        {
+          "threshold": 0.4852987472147787,
+          "llm_call_rate": 0.41964082746078657,
+          "reused": 2553,
+          "reuse_precision": 0.9424206815511164
+        },
+        {
+          "threshold": 0.48358080993525665,
+          "llm_call_rate": 0.414639690838827,
+          "reused": 2575,
+          "reuse_precision": 0.9413592233009709
+        },
+        {
+          "threshold": 0.48136316606707674,
+          "llm_call_rate": 0.40963855421686746,
+          "reused": 2597,
+          "reuse_precision": 0.9407008086253369
+        },
+        {
+          "threshold": 0.4799001496605064,
+          "llm_call_rate": 0.40463741759490796,
+          "reused": 2619,
+          "reuse_precision": 0.9396716303932798
+        },
+        {
+          "threshold": 0.4773631505105861,
+          "llm_call_rate": 0.3996362809729484,
+          "reused": 2641,
+          "reuse_precision": 0.93865959863688
+        },
+        {
+          "threshold": 0.4753298132473759,
+          "llm_call_rate": 0.39463514435098884,
+          "reused": 2663,
+          "reuse_precision": 0.9384153210664664
+        },
+        {
+          "threshold": 0.4728386407942937,
+          "llm_call_rate": 0.38963400772902934,
+          "reused": 2685,
+          "reuse_precision": 0.9378026070763501
+        },
+        {
+          "threshold": 0.4705335108201361,
+          "llm_call_rate": 0.3846328711070698,
+          "reused": 2707,
+          "reuse_precision": 0.9379386775027706
+        },
+        {
+          "threshold": 0.46753506695365504,
+          "llm_call_rate": 0.37963173448511023,
+          "reused": 2729,
+          "reuse_precision": 0.9366068156834005
+        },
+        {
+          "threshold": 0.4649752412085808,
+          "llm_call_rate": 0.3746305978631507,
+          "reused": 2751,
+          "reuse_precision": 0.9363867684478372
+        },
+        {
+          "threshold": 0.4627256422286676,
+          "llm_call_rate": 0.36962946124119117,
+          "reused": 2773,
+          "reuse_precision": 0.9358095924990985
+        },
+        {
+          "threshold": 0.46095562958589303,
+          "llm_call_rate": 0.36462832461923167,
+          "reused": 2795,
+          "reuse_precision": 0.9355992844364938
+        },
+        {
+          "threshold": 0.4584950100440552,
+          "llm_call_rate": 0.3596271879972721,
+          "reused": 2817,
+          "reuse_precision": 0.9361022364217252
+        },
+        {
+          "threshold": 0.45475766296370546,
+          "llm_call_rate": 0.35462605137531256,
+          "reused": 2839,
+          "reuse_precision": 0.9344839732300105
+        },
+        {
+          "threshold": 0.452506620664359,
+          "llm_call_rate": 0.34962491475335306,
+          "reused": 2861,
+          "reuse_precision": 0.9328905976931143
+        },
+        {
+          "threshold": 0.4506062889441511,
+          "llm_call_rate": 0.3446237781313935,
+          "reused": 2883,
+          "reuse_precision": 0.9316684009712105
+        },
+        {
+          "threshold": 0.4484306675974182,
+          "llm_call_rate": 0.33962264150943394,
+          "reused": 2905,
+          "reuse_precision": 0.9314974182444062
+        },
+        {
+          "threshold": 0.44529563966031593,
+          "llm_call_rate": 0.33462150488747444,
+          "reused": 2927,
+          "reuse_precision": 0.9306457123334472
+        },
+        {
+          "threshold": 0.4432384906434823,
+          "llm_call_rate": 0.3296203682655149,
+          "reused": 2949,
+          "reuse_precision": 0.9298067141403866
+        },
+        {
+          "threshold": 0.44185666807028123,
+          "llm_call_rate": 0.32461923164355533,
+          "reused": 2971,
+          "reuse_precision": 0.9283069673510602
+        },
+        {
+          "threshold": 0.4392396734268792,
+          "llm_call_rate": 0.3196180950215958,
+          "reused": 2993,
+          "reuse_precision": 0.9254928165720013
+        },
+        {
+          "threshold": 0.4369324659723357,
+          "llm_call_rate": 0.31461695839963627,
+          "reused": 3015,
+          "reuse_precision": 0.9240464344941957
+        },
+        {
+          "threshold": 0.43400945435021115,
+          "llm_call_rate": 0.30961582177767677,
+          "reused": 3037,
+          "reuse_precision": 0.9232795521896608
+        },
+        {
+          "threshold": 0.4314740089117823,
+          "llm_call_rate": 0.3046146851557172,
+          "reused": 3059,
+          "reuse_precision": 0.9225237005557372
+        },
+        {
+          "threshold": 0.4292473171093142,
+          "llm_call_rate": 0.29961354853375766,
+          "reused": 3081,
+          "reuse_precision": 0.9211295034079844
+        },
+        {
+          "threshold": 0.42669018997333286,
+          "llm_call_rate": 0.29461241191179816,
+          "reused": 3103,
+          "reuse_precision": 0.9197550757331615
+        },
+        {
+          "threshold": 0.42503384912939185,
+          "llm_call_rate": 0.2896112752898386,
+          "reused": 3125,
+          "reuse_precision": 0.9184
+        },
+        {
+          "threshold": 0.42136001274346485,
+          "llm_call_rate": 0.28461013866787904,
+          "reused": 3147,
+          "reuse_precision": 0.9164283444550365
+        },
+        {
+          "threshold": 0.41859688896270664,
+          "llm_call_rate": 0.27960900204591954,
+          "reused": 3169,
+          "reuse_precision": 0.9157462922057431
+        },
+        {
+          "threshold": 0.41614197601947744,
+          "llm_call_rate": 0.27460786542396,
+          "reused": 3191,
+          "reuse_precision": 0.9135067376997806
+        },
+        {
+          "threshold": 0.41265884466787844,
+          "llm_call_rate": 0.26960672880200043,
+          "reused": 3213,
+          "reuse_precision": 0.9131652661064426
+        },
+        {
+          "threshold": 0.41118237622941056,
+          "llm_call_rate": 0.2646055921800409,
+          "reused": 3235,
+          "reuse_precision": 0.9109737248840803
+        },
+        {
+          "threshold": 0.40808500519912794,
+          "llm_call_rate": 0.25960445555808137,
+          "reused": 3257,
+          "reuse_precision": 0.9091188210009211
+        },
+        {
+          "threshold": 0.4056628071735224,
+          "llm_call_rate": 0.25460331893612187,
+          "reused": 3279,
+          "reuse_precision": 0.9075937785910339
+        },
+        {
+          "threshold": 0.4039301985211138,
+          "llm_call_rate": 0.2496021823141623,
+          "reused": 3301,
+          "reuse_precision": 0.9057861254165405
+        },
+        {
+          "threshold": 0.40084993957884596,
+          "llm_call_rate": 0.24460104569220278,
+          "reused": 3323,
+          "reuse_precision": 0.9043033403551008
+        },
+        {
+          "threshold": 0.39723549302931804,
+          "llm_call_rate": 0.23959990907024323,
+          "reused": 3345,
+          "reuse_precision": 0.9037369207772795
+        },
+        {
+          "threshold": 0.3954648384563114,
+          "llm_call_rate": 0.2345987724482837,
+          "reused": 3367,
+          "reuse_precision": 0.9025839025839025
+        },
+        {
+          "threshold": 0.3921244806397895,
+          "llm_call_rate": 0.22959763582632417,
+          "reused": 3389,
+          "reuse_precision": 0.9002655650634406
+        },
+        {
+          "threshold": 0.38907627351952484,
+          "llm_call_rate": 0.22459649920436464,
+          "reused": 3411,
+          "reuse_precision": 0.8976839636470243
+        },
+        {
+          "threshold": 0.3872609468501447,
+          "llm_call_rate": 0.21959536258240508,
+          "reused": 3433,
+          "reuse_precision": 0.8942615787940577
+        },
+        {
+          "threshold": 0.3840367217446192,
+          "llm_call_rate": 0.21459422596044556,
+          "reused": 3455,
+          "reuse_precision": 0.8929088277858177
+        },
+        {
+          "threshold": 0.38148410562504975,
+          "llm_call_rate": 0.20959308933848603,
+          "reused": 3477,
+          "reuse_precision": 0.8918607995398332
+        },
+        {
+          "threshold": 0.3784715768926119,
+          "llm_call_rate": 0.20459195271652647,
+          "reused": 3499,
+          "reuse_precision": 0.8902543583881108
+        },
+        {
+          "threshold": 0.3756787854045833,
+          "llm_call_rate": 0.19959081609456694,
+          "reused": 3521,
+          "reuse_precision": 0.8886679920477137
+        },
+        {
+          "threshold": 0.37255462393825095,
+          "llm_call_rate": 0.1945896794726074,
+          "reused": 3543,
+          "reuse_precision": 0.8868190798758114
+        },
+        {
+          "threshold": 0.3692490172459131,
+          "llm_call_rate": 0.18958854285064788,
+          "reused": 3565,
+          "reuse_precision": 0.8844319775596073
+        },
+        {
+          "threshold": 0.3655479268462677,
+          "llm_call_rate": 0.18458740622868833,
+          "reused": 3587,
+          "reuse_precision": 0.883189294675216
+        },
+        {
+          "threshold": 0.36302018511786693,
+          "llm_call_rate": 0.1795862696067288,
+          "reused": 3609,
+          "reuse_precision": 0.8811305070656692
+        },
+        {
+          "threshold": 0.35867103897392394,
+          "llm_call_rate": 0.17458513298476927,
+          "reused": 3631,
+          "reuse_precision": 0.8799228862572294
+        },
+        {
+          "threshold": 0.3556248376040347,
+          "llm_call_rate": 0.16958399636280974,
+          "reused": 3653,
+          "reuse_precision": 0.8779085683000274
+        },
+        {
+          "threshold": 0.3524133480692923,
+          "llm_call_rate": 0.16458285974085018,
+          "reused": 3675,
+          "reuse_precision": 0.8764625850340136
+        },
+        {
+          "threshold": 0.34739877494259447,
+          "llm_call_rate": 0.15958172311889066,
+          "reused": 3697,
+          "reuse_precision": 0.874492832025967
+        },
+        {
+          "threshold": 0.3446179522875219,
+          "llm_call_rate": 0.15458058649693113,
+          "reused": 3719,
+          "reuse_precision": 0.8714708254907233
+        },
+        {
+          "threshold": 0.34144201381812755,
+          "llm_call_rate": 0.14957944987497157,
+          "reused": 3741,
+          "reuse_precision": 0.8684843624699278
+        },
+        {
+          "threshold": 0.33790592004607845,
+          "llm_call_rate": 0.14457831325301204,
+          "reused": 3763,
+          "reuse_precision": 0.866595801222429
+        },
+        {
+          "threshold": 0.33348321896673805,
+          "llm_call_rate": 0.1395771766310525,
+          "reused": 3785,
+          "reuse_precision": 0.8636723910171731
+        },
+        {
+          "threshold": 0.32930489105318783,
+          "llm_call_rate": 0.13457604000909298,
+          "reused": 3807,
+          "reuse_precision": 0.860782768584187
+        },
+        {
+          "threshold": 0.32339414954185486,
+          "llm_call_rate": 0.12957490338713343,
+          "reused": 3829,
+          "reuse_precision": 0.858709845912771
+        },
+        {
+          "threshold": 0.31762099266052246,
+          "llm_call_rate": 0.1245737667651739,
+          "reused": 3851,
+          "reuse_precision": 0.8548428979485848
+        },
+        {
+          "threshold": 0.31197631530394526,
+          "llm_call_rate": 0.11957263014321437,
+          "reused": 3873,
+          "reuse_precision": 0.852310870126517
+        },
+        {
+          "threshold": 0.30838620696017294,
+          "llm_call_rate": 0.11457149352125483,
+          "reused": 3895,
+          "reuse_precision": 0.8492939666238768
+        },
+        {
+          "threshold": 0.3024221965761007,
+          "llm_call_rate": 0.1095703568992953,
+          "reused": 3917,
+          "reuse_precision": 0.845545059994894
+        },
+        {
+          "threshold": 0.2987918178461566,
+          "llm_call_rate": 0.10456922027733576,
+          "reused": 3939,
+          "reuse_precision": 0.8423457730388424
+        },
+        {
+          "threshold": 0.29397949926994055,
+          "llm_call_rate": 0.09956808365537623,
+          "reused": 3961,
+          "reuse_precision": 0.8384246402423631
+        },
+        {
+          "threshold": 0.2864253309765721,
+          "llm_call_rate": 0.09456694703341668,
+          "reused": 3983,
+          "reuse_precision": 0.8345468240020085
+        },
+        {
+          "threshold": 0.2822697539525301,
+          "llm_call_rate": 0.08956581041145716,
+          "reused": 4005,
+          "reuse_precision": 0.831210986267166
+        },
+        {
+          "threshold": 0.27646385549619035,
+          "llm_call_rate": 0.08456467378949761,
+          "reused": 4027,
+          "reuse_precision": 0.8276632729078719
+        },
+        {
+          "threshold": 0.2737240493297577,
+          "llm_call_rate": 0.07956353716753807,
+          "reused": 4049,
+          "reuse_precision": 0.8239071375648308
+        },
+        {
+          "threshold": 0.2669499209801816,
+          "llm_call_rate": 0.07456240054557854,
+          "reused": 4071,
+          "reuse_precision": 0.8206828788995333
+        },
+        {
+          "threshold": 0.26073441431799715,
+          "llm_call_rate": 0.069561263923619,
+          "reused": 4093,
+          "reuse_precision": 0.8165160029318348
+        },
+        {
+          "threshold": 0.2555275721073561,
+          "llm_call_rate": 0.06456012730165947,
+          "reused": 4115,
+          "reuse_precision": 0.812636695018226
+        },
+        {
+          "threshold": 0.2486158881725313,
+          "llm_call_rate": 0.059558990679699934,
+          "reused": 4137,
+          "reuse_precision": 0.8085569253081943
+        },
+        {
+          "threshold": 0.24479980829711478,
+          "llm_call_rate": 0.0545578540577404,
+          "reused": 4159,
+          "reuse_precision": 0.8042798749699447
+        },
+        {
+          "threshold": 0.23871720551736098,
+          "llm_call_rate": 0.049556717435780856,
+          "reused": 4181,
+          "reuse_precision": 0.8002870126763932
+        },
+        {
+          "threshold": 0.23505265713653378,
+          "llm_call_rate": 0.04455558081382132,
+          "reused": 4203,
+          "reuse_precision": 0.7960980252200809
+        },
+        {
+          "threshold": 0.22786150615897122,
+          "llm_call_rate": 0.039554444191861785,
+          "reused": 4225,
+          "reuse_precision": 0.792189349112426
+        },
+        {
+          "threshold": 0.22240619782365798,
+          "llm_call_rate": 0.03455330756990225,
+          "reused": 4247,
+          "reuse_precision": 0.7883211678832117
+        },
+        {
+          "threshold": 0.21628591712644374,
+          "llm_call_rate": 0.029552170947942713,
+          "reused": 4269,
+          "reuse_precision": 0.7844928554696651
+        },
+        {
+          "threshold": 0.20870731719516086,
+          "llm_call_rate": 0.024551034325983177,
+          "reused": 4291,
+          "reuse_precision": 0.7807037986483337
+        },
+        {
+          "threshold": 0.20030971510230278,
+          "llm_call_rate": 0.01954989770402364,
+          "reused": 4313,
+          "reuse_precision": 0.7767215395316485
+        },
+        {
+          "threshold": 0.19187817261328374,
+          "llm_call_rate": 0.014548761082064106,
+          "reused": 4335,
+          "reuse_precision": 0.7730103806228373
+        },
+        {
+          "threshold": 0.18052677489715357,
+          "llm_call_rate": 0.009547624460104568,
+          "reused": 4357,
+          "reuse_precision": 0.7691071838420932
+        },
+        {
+          "threshold": 0.16866228230469238,
+          "llm_call_rate": 0.004546487838145033,
+          "reused": 4379,
+          "reuse_precision": 0.7654715688513359
+        },
+        {
+          "threshold": 0.13077218615432698,
+          "llm_call_rate": 0.0,
+          "reused": 4399,
+          "reuse_precision": 0.7619913616731075
+        }
+      ]
+    },
+    "test_curves_hybrid_alpha": 0.5
+  }
+}
