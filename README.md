@@ -4,11 +4,11 @@
 
 ## About
 
-**발표 영상 분석, 영어 글쓰기 데이터 생성, 아동 영어 음성 인식을 한곳에 모았습니다.**
+**발표 영상 분석, 영어 글쓰기 데이터 생성, 아동 영어 음성 인식, 답변 재사용 검색을 한곳에 모았습니다.**
 
 크레버스에서 수행했던 업무를 바탕으로 각 기능을 다시 구현한 포트폴리오 모노레포입니다.
-세 프로젝트는 독립적으로 살펴볼 수 있습니다. 발표 태도 평가와 글쓰기 모듈은
-Python 3.13·`uv.lock`을 공유하고, 아동 ASR 학습은 별도 CUDA 환경에서 실행합니다.
+네 프로젝트는 독립적으로 살펴볼 수 있습니다. 발표 태도 평가, 글쓰기, 답변 재사용 모듈은
+Python 3.13과 `uv.lock`을 공유하고, 아동 ASR 학습은 별도 CUDA 환경에서 실행합니다.
 회사 코드·내부 데이터·학습 가중치는 포함하지 않습니다.
 
 ## Projects
@@ -43,6 +43,15 @@ AI Hub 음성의 고정 Test에서 WER가 **14.45% → 8.50%**로 줄었습니�
 
 `NVIDIA NeMo` · `Parakeet TDT` · `PyTorch` · `AI Hub`
 
+### [Hybrid Answer Reuse →](hybrid_answer_reuse/README.md)
+
+**BM25와 벡터 검색을 결합해, 이미 답한 질문과 가까운 질문에는 저장된 답을 다시 씁니다.**
+공개 데이터 CLINC150에서 재사용 정답률 목표 0.90에 맞춘 임계값으로 비교했을 때
+LLM 호출 비율은 BM25만 60.0%, 벡터만 21.2%, 하이브리드 20.2%였습니다.
+API 키 없이 Mock LLM으로 데모를 실행할 수 있습니다.
+
+`BM25` · `sentence-transformers` · `OpenAI 호환 SDK`
+
 ## Quick Start
 
 [uv](https://docs.astral.sh/uv/)를 설치한 뒤 저장소 루트에서 공통 환경을 준비합니다.
@@ -58,6 +67,7 @@ uv sync --locked
 | 발표 태도 평가 | [Quick Start](presentation_attitude_assessment/README.md#quick-start) | 합성 좌표로 학습·평가 흐름 확인 |
 | 글쓰기 데이터 생성 | [Quick Start](writing_data_synthesis/README.md#quick-start) | Mock 생성·검수·SQLite 저장 확인 |
 | 아동 음성 인식 | [결과와 실행 방법](child_speech_recognition/README.md#quick-start) | 공개된 Test 결과 확인 |
+| 답변 재사용 검색 | [Quick Start](hybrid_answer_reuse/README.md#quick-start) | Mock LLM으로 재사용 판단과 호출 수 확인 |
 
 CUDA 학습 환경이나 실제 입력 데이터가 필요한 작업은 각 프로젝트의 안내를 따릅니다.
 [공통 Python 환경](docs/python_environment.md) · [디렉터리 기준](docs/repository_structure.md)
@@ -69,6 +79,7 @@ CUDA 학습 환경이나 실제 입력 데이터가 필요한 작업은 각 프�
 | `presentation_attitude_assessment/` | 영상 전처리·학습·분석 API |
 | `writing_data_synthesis/` | 학년별 루브릭·글 생성 및 검수 |
 | `child_speech_recognition/` | 아동 ASR 실험·공개 결과 |
+| `hybrid_answer_reuse/` | BM25와 벡터를 결합한 검색, 답변 재사용 평가 |
 | `docs/` | 공통 환경과 폴더 구조 안내 |
 
 [MIT License](LICENSE). 외부 데이터와 영상에는 각각 원본의 이용 조건이 적용됩니다.

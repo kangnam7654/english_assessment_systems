@@ -4,10 +4,10 @@
 
 ## About
 
-**Presentation-video analysis, English writing data generation and child English ASR in one repository.**
+**Presentation-video analysis, English writing data generation, child English ASR and answer-reuse search in one repository.**
 
-This portfolio monorepo reconstructs three areas of work at Creverse.
-Each project can be explored independently. The presentation and writing modules share
+This portfolio monorepo reconstructs four areas of work at Creverse.
+Each project can be explored independently. The presentation, writing and answer-reuse modules share
 Python 3.13 and `uv.lock`; child ASR training uses a separate CUDA environment.
 Company code, internal data and trained weights are not included.
 
@@ -45,6 +45,15 @@ These values come from a new AI Hub experiment, not the historical company-syste
 
 `NVIDIA NeMo` · `Parakeet TDT` · `PyTorch` · `AI Hub`
 
+### [Hybrid Answer Reuse →](hybrid_answer_reuse/README.en.md)
+
+**Combine BM25 with vector search and return a stored answer when a question is close to one already answered.**
+On the public CLINC150 data, with thresholds set for a 0.90 reuse-precision target,
+the LLM call rate was 60.0% for BM25 alone, 21.2% for vector alone and 20.2% for the hybrid.
+The demo runs with a mock LLM and no API key.
+
+`BM25` · `sentence-transformers` · `OpenAI-compatible SDK`
+
 ## Quick Start
 
 Install [uv](https://docs.astral.sh/uv/) and prepare the shared environment from the repository root:
@@ -60,6 +69,7 @@ Choose a runnable example:
 | Presentation attitude | [Quick Start](presentation_attitude_assessment/README.en.md#quick-start) | Training and evaluation with synthetic coordinates |
 | Writing data | [Quick Start](writing_data_synthesis/README.en.md#quick-start) | Mock generation, assessment and SQLite storage |
 | Child ASR | [Result and instructions](child_speech_recognition/README.en.md#quick-start) | Public fixed-Test metrics |
+| Answer reuse | [Quick Start](hybrid_answer_reuse/README.en.md#quick-start) | Reuse decisions and LLM call count with a mock LLM |
 
 For CUDA training or workflows needing source data, follow the corresponding project guide.
 [Shared Python environment](docs/python_environment.md) · [Repository layout](docs/repository_structure.md)
@@ -71,6 +81,7 @@ For CUDA training or workflows needing source data, follow the corresponding pro
 | `presentation_attitude_assessment/` | Video preprocessing, training and upload API |
 | `writing_data_synthesis/` | Grade rubrics, generation and assessment |
 | `child_speech_recognition/` | Child ASR experiments and public results |
+| `hybrid_answer_reuse/` | BM25 and vector hybrid search, answer-reuse evaluation |
 | `docs/` | Shared environment and folder conventions |
 
 [MIT License](LICENSE). Third-party data and media retain their original terms.
