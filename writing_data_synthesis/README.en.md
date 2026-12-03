@@ -1,20 +1,19 @@
 # Writing Data Synthesis
 
-[한국어](README.md) · [Quick Start](#quick-start) · [Grade rubrics](criteria/README.en.md) · [Repository layout](../docs/repository_structure.md)
+[한국어](README.md) | [Quick start](#quick-start) | [Grade rubrics](criteria/README.en.md) | [Repository layout](../docs/repository_structure.md)
 
-## About
+## Overview
 
-**Generate English writing for a requested grade and genre, then assess it against a selected rubric.**
+You ask for a grade and a genre, and this writes an English essay to match and then assesses it against that grade's rubric.
 
-This portfolio project reconstructs writing data generation work at Creverse.
-Its generation, assessment and storage flow can be run with fixed Mock responses.
-Company code and private student data are not included.
+It is a portfolio rebuild of writing data generation work I did at Creverse, with no company code or private student data.
+The whole generate, assess and store loop can run on fixed Mock responses.
 
-## Quick Start
+## Quick start
 
-Install [uv](https://docs.astral.sh/uv/) and run from the **monorepo root**.
-Without a model server, this checks one grade-6 argumentative request through generation,
-assessment, result retrieval and reopening SQLite.
+Install [uv](https://docs.astral.sh/uv/) and run from the monorepo root.
+No model server is needed. The command takes one grade-6 argumentative request through generation and
+assessment, reads the result back and reopens SQLite.
 
 ```sh
 uv sync --locked
@@ -22,10 +21,10 @@ uv run --locked writing-mock-smoke \
   --data-dir .local-data/writing-data-synthesis/readme-demo
 ```
 
-**Input:** a fictional school-garden assignment and passage, with a grade-6 argumentative rubric.
-**Output:** `execution_mode: mock`, a run ID, a result JSON path and a SQLite path.
-The command verifies `POST /run → Mock generation → Mock assessment → SQLite → GET /runs/{id}`.
-Mock writing and ratings do not establish educational quality or suitability as a real dataset.
+The input is a fictional school-garden assignment and passage with the grade-6 argumentative rubric.
+It prints `execution_mode: mock`, a run ID, a result JSON path and a SQLite path.
+Along the way it sends `POST /run`, goes through Mock generation and Mock assessment, saves to SQLite and reads the run back with `GET /runs/{id}`.
+Mock essays and ratings say nothing about educational quality or whether the output would work as a real dataset.
 
 ## Flow
 
@@ -41,57 +40,52 @@ flowchart LR
     G --> H[Save result · run state]
 ```
 
-| Step | Implementation |
-|---|---|
-| Select criteria | Choose the requested genre from one of 13 grade-specific files, kindergarten through grade 12 |
-| Generate and assess | OpenAI-compatible SDK adapter or a network-free Mock |
-| Process results | Validate responses with Pydantic and calculate display values in code |
-| Record a run | FastAPI requests and stage snapshots in SQLite, with a local Next.js UI |
+The requested genre's rubric comes from one of 13 grade files, kindergarten through grade 12.
+Generation and assessment go through an OpenAI-compatible SDK adapter or a Mock that needs no network.
+Model responses are validated with Pydantic, and the display values are calculated in code.
+FastAPI requests and per-stage snapshots are stored in SQLite, and there is a local Next.js UI.
 
 ### Grade rubrics
 
-**Thirteen grade files contain 39 grade-and-genre selections.**
-For example, a grade-6 argumentative request loads the argumentative criteria from the grade-6 file.
+The thirteen grade files hold 39 grade-and-genre combinations.
+A grade-6 argumentative request, for example, loads the argumentative rubric from the grade-6 file.
 K–5 support opinion, informative and narrative writing; grades 6–12 support argumentative,
 informative and narrative writing.
-[Browse grade rubrics](criteria/README.en.md) · [Sources and reconstruction](docs/rubric-evidence/README.en.md)
+[Browse grade rubrics](criteria/README.en.md) | [Sources and reconstruction](docs/rubric-evidence/README.en.md)
 
-Content, organization, expression and conventions receive separate **1–4 ratings**.
-Source use is rated only when the assignment requires it.
-Code maps each rating to a 0–100 display value. These values are not a total score
-or a measure for comparing ability across grades.
+Content, organization, expression and conventions each get a 1–4 rating.
+Source use is rated only when the assignment calls for it.
+Code maps each rating to a 0–100 display value. These are not a total score,
+and they are not meant for comparing ability across grades.
 
-### Generator and assessor inputs
+### What the generator and assessor see
 
-| Role | Receives | Does not receive |
-|---|---|---|
-| Generator | Assignment, selected grade/genre criteria, target level and required passages | An existing essay |
-| Assessor | Same assignment and criteria, completed essay and required passages | The generator's target level |
+The generator gets the assignment, the chosen grade and genre rubric, a target level and any required passages, but no existing essay.
+The assessor gets the same assignment and rubric, the finished essay and the passages, but not the target level given to the generator.
 
-Assessment-only requests skip generation and assess the submitted essay.
-The application validates the returned scores and status, then saves a snapshot of each run stage.
+Assessment-only requests skip the generator and assess the submitted essay.
+The returned scores and status are checked, and a snapshot is saved at each stage of the run.
 
-## How to Run
+## How to run
 
 ### Prerequisites
 
-- **Shared runtime:** Python 3.13 and [uv](https://docs.astral.sh/uv/). Run `uv sync --locked` from the root.
-- **Local UI:** Node.js and npm.
-- **Live model connection:** an OpenAI-compatible Chat Completions server and an available model.
+You need Python 3.13 and [uv](https://docs.astral.sh/uv/); run `uv sync --locked` from the root.
+The local UI also needs Node.js and npm, and a live model needs an OpenAI-compatible Chat Completions server with a model to call.
 
 ### Server
 
-From the monorepo root, install UI dependencies and start the Mock API and UI together:
+From the monorepo root, install the UI dependencies and start the Mock API and UI together:
 
 ```sh
 npm ci --prefix writing_data_synthesis/frontend
 uv run --locked writing-ui
 ```
 
-Open [localhost:18742](http://127.0.0.1:18742) and fill the fictional example.
-The API runs on port 18741; Ctrl+C stops both processes.
-Use `--api-port` and `--ui-port` if those ports are occupied.
-This launcher runs in Mock mode.
+Open [localhost:18742](http://127.0.0.1:18742) and fill in the fictional example.
+The API runs on port 18741, and Ctrl+C stops both.
+If those ports are taken, use `--api-port` and `--ui-port`.
+This launcher always runs in Mock mode.
 
 ### API
 
@@ -102,41 +96,36 @@ This launcher runs in Mock mode.
 | `GET /criteria?family=project` | List the 39 grade/genre selections |
 | `GET /runtime` | Identify Mock or live model mode |
 
-The primary demo specifies `rubric_id: "project-writing-v1"`, a grade such as `us_6`,
-a supported `genre`, and an assignment in `user_prompt`.
-Generation also uses `level`; assessment-only requests provide `essay`.
-Argumentative tasks require `source_passages`.
+A demo request sets `rubric_id: "project-writing-v1"`, a grade such as `us_6`,
+a supported `genre`, and the assignment in `user_prompt`.
+Generation also takes `level`; assessment-only requests take `essay`.
+Argumentative tasks need `source_passages`.
 
 <details>
-<summary><strong>Live model configuration</strong></summary>
+<summary>Live model configuration</summary>
 
 To run the API directly, set `WDS_LLM_MODE=openai` and the server's
 `WDS_LLM_BASE_URL`, `WDS_LLM_MODEL` and `WDS_LLM_API_KEY`.
 The default base URL is `http://localhost:11434/v1`.
-The adapter uses the OpenAI SDK's text Chat Completions format; ambient
-`OPENAI_API_KEY` and `OPENAI_BASE_URL` are ignored.
-The `writing-ui` launcher selects Mock instead of live model settings.
+The adapter uses the OpenAI SDK's text Chat Completions format and ignores any
+`OPENAI_API_KEY` and `OPENAI_BASE_URL` in the environment.
+The `writing-ui` launcher picks Mock even when live model settings are present.
 
-Writing quality and assessment reliability for a live model have not been verified here.
-SQLite retains interrupted runs, but does not resume them automatically.
+I haven't checked writing quality or assessment reliability with a live model here.
+SQLite keeps interrupted runs, but they are not resumed automatically.
 
 </details>
 
-## Explore the Code
+## Explore the code
 
 Python code lives in [`src/writing_synthesis`](src/writing_synthesis).
-
-| Area | Start here |
-|---|---|
-| Run flow | [`workflows/`](src/writing_synthesis/workflows) |
-| Writing and assessment | [`agents/`](src/writing_synthesis/agents) |
-| Grade routing | [`criteria/`](src/writing_synthesis/criteria) |
-| Model adapter and Mock | [`llm/`](src/writing_synthesis/llm) |
-| API and persistence | [`api/`](src/writing_synthesis/api) · [`storage/`](src/writing_synthesis/storage) |
-| Request and assessment schemas | [`schemas/`](src/writing_synthesis/schemas) |
+The run sequence is in [`workflows/`](src/writing_synthesis/workflows), writing and assessment in [`agents/`](src/writing_synthesis/agents),
+and grade routing in [`criteria/`](src/writing_synthesis/criteria).
+The model adapter and Mock are in [`llm/`](src/writing_synthesis/llm), the API and persistence in [`api/`](src/writing_synthesis/api) and [`storage/`](src/writing_synthesis/storage),
+and request and assessment schemas in [`schemas/`](src/writing_synthesis/schemas).
 
 Executable rubrics are in [`criteria/grades/`](criteria/grades);
-readable rubrics and evidence start at the [rubric guide](criteria/README.en.md).
+the readable rubrics and their sources start at the [rubric guide](criteria/README.en.md).
 
 ## Checks
 
@@ -147,9 +136,9 @@ uv run --locked python -m unittest discover -s writing_data_synthesis/tests -t w
 uv run --locked writing-materialize-rubrics --check
 ```
 
-Checks cover grade/genre routing, score contracts, separated model inputs,
-failure records and retrieval after persistence.
-The current workflow runs one generation-and-assessment cycle or assesses supplied writing.
-Acceptance, regeneration and batch dataset export are not implemented.
+The tests cover grade/genre routing, score contracts, keeping generator and assessor inputs apart,
+failure records and reading runs back after they are saved.
+Right now the workflow does one generation-and-assessment pass or assesses a supplied essay.
+Acceptance, regeneration and batch dataset export are not built yet.
 
 [← Back to the monorepo](../README.en.md)

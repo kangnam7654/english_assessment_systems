@@ -1,20 +1,18 @@
 # Presentation Attitude Assessment
 
-[한국어](README.md) · [Quick Start](#quick-start) · [Documentation](docs/README.md) · [Repository layout](../docs/repository_structure.md)
+[한국어](README.md) | [Quick start](#quick-start) | [Documentation](docs/README.md) | [Repository layout](../docs/repository_structure.md)
 
-## About
+## Overview
 
-**Assess presentation attitude from an uploaded video, with one decision for the whole video.**
+This takes one presentation video and classifies the speaker's attitude over the whole video as appropriate or inappropriate.
+It looks only at face and hand movement.
 
-A portfolio reconstruction of work at Creverse, using face and hand movement to
-classify presentation attitude as **appropriate / inappropriate**.
+It is a portfolio rebuild of work I did at Creverse, and it contains no company data, code or weights.
 
-Company data, code and weights are not included.
+## Quick start
 
-## Quick Start
-
-Install [uv](https://docs.astral.sh/uv/), then run from the **monorepo root**.
-This example generates synthetic coordinates and trains a small GRU on CPU for three epochs, without a video.
+Install [uv](https://docs.astral.sh/uv/) and run from the monorepo root.
+No video is needed: the command generates synthetic coordinates and trains a small GRU on CPU for three epochs.
 
 ```sh
 uv sync --locked
@@ -22,10 +20,8 @@ uv run --locked presentation-training-smoke \
   --output .local-data/presentation-attitude/demo
 ```
 
-**Input:** 12 generated sequences: eight for training and four for validation.
-Each has shape `[8–20 frames, 1043]`. Four separate test sequences are also generated.
-
-**Example output** — verified with the default settings:
+It generates 12 sequences, eight for training and four for validation, plus four separate test sequences.
+Each sequence has shape `[8–20 frames, 1043]`. With the default settings the output looks like this:
 
 ```text
 epoch 1: train=0.729900 validation=0.554458
@@ -34,9 +30,9 @@ epoch 3: train=0.354907 validation=0.280806
 Synthetic pipeline check complete: 6 optimizer steps; no attitude performance claim.
 ```
 
-The model is saved to `demo/training/best.pt`, with training records in `demo/training/summary.json`.
-These two classes are synthetic numerical patterns; the results do not establish actual attitude accuracy.
-Use a new directory for every `--output` argument.
+The model goes to `demo/training/best.pt` and the training log to `demo/training/summary.json`.
+The two classes here are synthetic numerical patterns, so this run says nothing about real attitude accuracy.
+Give every `--output` a new directory.
 
 ## Flow
 
@@ -48,14 +44,12 @@ flowchart LR
     D --> E[Whole-video decision]
 ```
 
-| Step | Implementation |
-|---|---|
-| Read video | FFmpeg → NumPy, sampled at 5 fps |
-| Prepare features | MediaPipe landmarks, face-relative XY normalization and moving average |
-| Train & evaluate | PyTorch GRU for variable-length videos; F1, ROC-AUC and per-video predictions |
-| Serve | FastAPI video uploads and analysis results |
+FFmpeg reads the video into NumPy, sampling at 5 fps, and MediaPipe extracts landmarks.
+Coordinates are normalized in XY relative to the face and then smoothed with a moving average.
+A PyTorch GRU that accepts variable-length videos does training and evaluation, reporting F1, ROC-AUC and per-video predictions.
+Serving is a FastAPI app for uploading videos and fetching analysis results.
 
-### Feature Extraction (Face · Hand)
+### Feature extraction (face and hands)
 
 ![Original video frame beside the face and hand landmarks extracted by MediaPipe](docs/assets/mediapipe-landmarks.png)
 
@@ -63,17 +57,16 @@ flowchart LR
 Adapted with landmark overlays and explanatory labels; this image is distributed under
 <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</sub>
 
-**Each sampled frame becomes a set of face and hand coordinates.**
-Green points mark 478 face landmarks; orange points mark 21 landmarks per hand.
-The image shows actual detector output for one frame. The classifier uses each point's X and Y coordinates.
+Each sampled frame becomes a set of face and hand coordinates.
+Green points are the 478 face landmarks and orange points are the 21 landmarks on each hand.
+The image is real detector output for one frame. The classifier uses the X and Y coordinates of each point.
 
-### Pre-process
+### Preprocessing
 
-**1. Normalize to reduce the effect of camera distance**
+#### 1. Normalizing for camera distance
 
-A person closer to the camera appears larger. Subtracting the face center and dividing
-by face size reduces this difference. Both hands use the same reference as the face,
-preserving their positions relative to it.
+Someone closer to the camera looks bigger. Subtracting the face center and dividing by face size takes most of
+that difference out. The hands are scaled the same way as the face, so their position relative to the face is kept.
 
 $$
 \mathbf{p}' = \frac{\mathbf{p} - \mathbf{c}}{\sqrt{w_f h_f}}
@@ -84,9 +77,9 @@ $w_f$ and $h_f$ are the width and height of the box enclosing the face landmarks
 
 ![An original frame and its enlarged version, with extracted coordinates before and after normalization](docs/assets/landmark-normalization.en.png)
 
-The same frame is **enlarged by 1.4×, then MediaPipe is run independently on both images**.
-The different positions and sizes align more closely after normalization.
-These are the measured coordinates of the **left index fingertip**, highlighted by the larger dot.
+I enlarged the same frame by 1.4× and ran MediaPipe separately on both images.
+Positions and sizes that differ before normalization line up closely after it.
+The numbers below are the measured coordinates of the left index fingertip, the larger dot in the image.
 
 | Input image | Before `(X, Y)` · pixels | After `(X, Y)` |
 |---|---:|---:|
@@ -96,24 +89,23 @@ These are the measured coordinates of the **left index fingertip**, highlighted 
 <sub>The MIT OpenCourseWare frame credited above was enlarged and its landmarks re-extracted for this visualization.
 This image is also distributed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>.</sub>
 
-**2. Apply a moving average to reduce coordinate jitter**
+#### 2. Moving average against jitter
 
-Detected landmarks can fluctuate between frames. Each normalized X/Y coordinate is
-averaged across the **previous, current and next frame**. The complete video is uploaded,
-so the next frame is available for this calculation.
+Detected landmarks wobble a little from frame to frame. Each normalized X/Y coordinate is averaged over
+the previous, current and next frame. The whole video is uploaded at once, so the next frame is available.
 
 $$
 \bar{\mathbf{p}}_t = \frac{\mathbf{p}'_{t-1} + \mathbf{p}'_t + \mathbf{p}'_{t+1}}{3}
 $$
 
-The average is applied only when all three samples belong to the same valid tracking segment.
-At gaps and segment boundaries, available current coordinates are retained; missing coordinates stay missing.
+The average is taken only when all three samples belong to the same valid tracking segment.
+At gaps and segment boundaries the current coordinate is kept as is, and missing coordinates stay missing.
 
 ![An enlarged real right-hand landmark sequence before and after the moving average](docs/assets/landmark-smoothing.en.gif)
 
-Right-hand coordinates extracted from a real video: before smoothing on the left, after on the right.
+These are right-hand coordinates from a real video, before smoothing on the left and after on the right.
 The dashed trail follows the index fingertip.
-**This approach also helped reduce input coordinate jitter during the original product's development.**
+The same smoothing helped with input jitter when I worked on the original product.
 
 [Coordinate averaging: a numerical example](docs/assets/landmark-smoothing.en.png)
 
@@ -122,37 +114,31 @@ This GIF and the numerical example are also distributed under <a href="https://c
 
 [Preprocessing implementation and rules](docs/guides/preprocessing.md)
 
-### Model Input
+### Model input
 
-**One video becomes a time-ordered coordinate sequence of shape `[T, 1043]`.**
-`T` is the number of sampled frames: a one-minute video yields approximately 300 frames at 5 fps.
+A video becomes a time-ordered coordinate sequence of shape `[T, 1043]`.
+`T` is the number of sampled frames; a one-minute video gives about 300 frames at 5 fps.
 
-| Features per frame | Values |
-|---|---:|
-| Face X/Y | 478 × 2 = 956 |
-| Left hand X/Y | 21 × 2 = 42 |
-| Right hand X/Y | 21 × 2 = 42 |
-| Face / left hand / right hand validity flags | 3 |
-| **Total** | **1,043** |
+The 1,043 values per frame are face X/Y (478 × 2 = 956), left hand X/Y (21 × 2 = 42), right hand X/Y (21 × 2 = 42)
+and 3 flags that say whether the face, left hand and right hand are usable.
+Unusable parts are filled with zeros and their flags are set to zero.
 
-Unavailable coordinates become zeros at the tensor boundary, with their validity flags set to zero.
-Videos of different lengths are padded into `[B, T_max, 1043]` batches.
-`B` is the number of videos in the batch; `T_max` is its longest sequence length.
-The GRU receives each video's actual length and excludes padding.
+Videos of different lengths are padded at the end into `[B, T_max, 1043]` batches.
+`B` is the number of videos in the batch and `T_max` is its longest sequence length.
+The GRU also gets each video's real length, so it skips the padding.
 
 ```text
 Coordinate sequence → GRU(hidden=32) → final state → Linear → one decision per video
 ```
 
-## How to Run
+## How to run
 
 ### Prerequisites
 
-- **All workflows:** [uv](https://docs.astral.sh/uv/) and Python 3.13. Install dependencies with `uv sync --locked`.
-- **Video processing:** FFmpeg, with `ffmpeg` and `ffprobe` on `PATH`.
-- **Upload UI:** Node.js and npm.
+You need [uv](https://docs.astral.sh/uv/) and Python 3.13; install dependencies with `uv sync --locked`.
+Video processing needs FFmpeg, with `ffmpeg` and `ffprobe` on `PATH`. The upload UI needs Node.js and npm.
 
-Run the following commands from the monorepo root as well.
+Run the commands below from the monorepo root as well.
 
 ### Server
 
@@ -171,16 +157,16 @@ uv run --locked presentation-worker
 ```
 
 Upload a video at [localhost:43187/ui/](http://127.0.0.1:43187/ui/).
-When analysis finishes, the UI displays face/hand detection and usable-feature ratios.
+When analysis finishes, the page shows face and hand detection rates and the share of usable features.
 
-The default mode extracts features. Appropriate/inappropriate predictions require a model trained
-on actual attitude data; the synthetic Quick Start model cannot be used for this mode.
+By default the server only extracts features. To get appropriate or inappropriate predictions you need a model trained
+on real attitude data; the synthetic model from the quick start won't do.
 [Serving configuration](docs/guides/serving.md)
 
 ### Train
 
-Train on **Mac MPS** using the data generated by Quick Start.
-The manifest lists sequence paths, labels and training/validation assignments.
+This trains on Mac MPS with the data from the quick start.
+The manifest lists sequence paths, labels and the training/validation split.
 
 ```sh
 DEMO_DIR=.local-data/presentation-attitude/demo
@@ -190,14 +176,14 @@ uv run --locked presentation-train \
   --epochs 3 --batch-size 4 --device mps
 ```
 
-Use `--device cpu` when MPS is unavailable. For real video training, prepare a manifest
-from extracted sequences and reviewed attitude labels.
+Use `--device cpu` if MPS is unavailable. For real videos, build the manifest from extracted sequences
+and reviewed attitude labels.
 [Training data format and settings](docs/guides/gru_training.md)
 
 ### Test
 
-Evaluate the model saved by Train on the **four test sequences excluded from training**.
-`--device auto` uses MPS when available, otherwise CPU.
+This evaluates the model saved in the Train step on the four test sequences that were left out of training.
+`--device auto` picks MPS when it is available and CPU otherwise.
 
 ```sh
 DEMO_DIR=.local-data/presentation-attitude/demo
@@ -209,17 +195,14 @@ uv run --locked presentation-evaluate \
   --device auto
 ```
 
-| File in `demo/evaluation/` | Contents |
-|---|---|
-| `summary.json` | Accuracy, precision, recall, F1, ROC-AUC and confusion matrix |
-| `predictions.jsonl` | Labels, predictions and probabilities per sequence |
-| `misclassifications.jsonl` | Misclassified sequences |
+Results land in `demo/evaluation/`: `summary.json` has accuracy, precision, recall, F1, ROC-AUC and the confusion matrix,
+`predictions.jsonl` has the label, prediction and probability for each sequence, and `misclassifications.jsonl` lists the misclassified ones.
 
-These example metrics concern synthetic data. Actual performance requires an independent, attitude-labeled test set.
+These metrics come from synthetic data. Measuring real performance needs a separate test set with attitude labels.
 [Evaluation and interpreting results](docs/guides/evaluation.md)
 
 <details>
-<summary><strong>Extract features from your own video via CLI</strong></summary>
+<summary>Extract features from your own video via CLI</summary>
 
 Replace the input path with your own video:
 
@@ -229,29 +212,21 @@ uv run --locked presentation-process /path/to/video.mp4 \
   --fps 5 --window 3
 ```
 
-The first run downloads and verifies MediaPipe models.
-`sequence.jsonl` stores per-frame coordinates; `summary.json` stores the processing summary.
+The first run downloads and verifies the MediaPipe models.
+Per-frame coordinates go to `sequence.jsonl` and the processing summary to `summary.json`.
 [Output format](docs/guides/whole_video_pipeline.md)
 
 </details>
 
-## Explore the Code
+## Explore the code
 
 Python code lives in [`src/presentation_attitude`](src/presentation_attitude).
+The model and inference are in [`models/`](src/presentation_attitude/models), data and preprocessing in [`data/`](src/presentation_attitude/data),
+and end-to-end runs in [`pipelines/`](src/presentation_attitude/pipelines).
+Video input and tracking are in [`vision/`](src/presentation_attitude/vision), the API and worker in [`serving/`](src/presentation_attitude/serving).
 
-| Area | Start here |
-|---|---|
-| Model and inference | [`models/`](src/presentation_attitude/models) |
-| Data and preprocessing | [`data/`](src/presentation_attitude/data) |
-| End-to-end workflows | [`pipelines/`](src/presentation_attitude/pipelines) |
-| Video input and tracking | [`vision/`](src/presentation_attitude/vision) |
-| API and worker | [`serving/`](src/presentation_attitude/serving) |
-
-[Architecture and public interfaces](docs/guides/python_structure.md) ·
-[Annotation criteria](docs/guides/presentation_attitude.md) ·
-[Data availability](docs/data/data_access_review.md)
-
-Detailed guides are currently in Korean.
+See also [Architecture and public interfaces](docs/guides/python_structure.md), [Annotation guide](docs/guides/presentation_attitude.md)
+and [Data availability](docs/data/data_access_review.md). The detailed guides are in Korean for now.
 
 ## Checks
 
@@ -259,7 +234,7 @@ Detailed guides are currently in Korean.
 uv run --locked python -m unittest discover -s presentation_attitude_assessment/tests -v
 ```
 
-**75 tests passed** on 2026-09-26, covering video input, preprocessing, training, evaluation and job processing.
+75 tests passed on 2026-09-26. They cover video input, preprocessing, training, evaluation and job processing.
 [Verification details and lint commands](docs/guides/python_structure.md#검사-명령)
 
 [← Back to the monorepo](../README.en.md)
