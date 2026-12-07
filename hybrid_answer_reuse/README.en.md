@@ -1,5 +1,7 @@
 # Hybrid Answer Reuse
 
+[한국어](README.md)
+
 A retrieval module that reuses an earlier answer when a similar question has already been answered, and sends only new questions to the LLM.
 At Creverse I cut LLM calls by mixing BM25 with vector search; this rebuilds that idea on public data. No company code or data is included.
 
@@ -41,3 +43,5 @@ Stopwords stay in. Learners often ask about a/an or in/on/at.
 
 I also ran it on ELL Stack Exchange, and no method reached 90% precision there.
 Data splits, confidence intervals and the commands to reproduce are in [docs/EXPERIMENT.en.md](docs/EXPERIMENT.en.md).
+
+Data licenses: CLINC150 is CC BY 3.0 and ELL Stack Exchange posts are CC BY-SA; details are under [Data and licenses](docs/EXPERIMENT.en.md#data-and-licenses).

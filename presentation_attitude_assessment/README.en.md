@@ -1,5 +1,7 @@
 # Presentation Attitude Assessment
 
+[한국어](README.md)
+
 This takes face and hand landmarks from one presentation video and classifies the speaker's attitude over the whole video as appropriate or inappropriate.
 It is a rebuild of work I did at Creverse. No company code, data or weights are included.
 
@@ -27,6 +29,8 @@ The upload server, training and evaluation commands are under [How to run](docs/
 
 FFmpeg reads frames at 5 fps, MediaPipe extracts landmarks, the face center is subtracted and the result divided by face size, and then a three-frame moving average is applied.
 These are the left index fingertip coordinates when the same frame was enlarged 1.4× and MediaPipe ran on each image separately.
+
+![An original frame and its enlarged version, with extracted coordinates before and after normalization](docs/assets/landmark-normalization.en.png)
 
 | Input image | Before `(X, Y)`, pixels | After `(X, Y)` |
 |---|---:|---:|

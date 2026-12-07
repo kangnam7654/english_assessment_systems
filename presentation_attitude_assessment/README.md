@@ -1,5 +1,7 @@
 # Presentation Attitude Assessment
 
+[English](README.en.md)
+
 발표 영상 하나에서 얼굴과 손 랜드마크를 뽑아, 영상 전체의 발표 태도를 적절 또는 부적절로 분류합니다.
 크레버스에서 했던 일을 바탕으로 다시 구현했습니다. 회사 코드나 데이터, 가중치는 없습니다.
 
@@ -27,6 +29,8 @@ Synthetic pipeline check complete: 6 optimizer steps; no attitude performance cl
 
 FFmpeg로 5fps로 읽은 프레임에서 MediaPipe 랜드마크를 뽑고, 얼굴 중심을 빼고 얼굴 크기로 나눈 뒤 3프레임 이동평균을 겁니다.
 아래는 같은 프레임을 1.4배 확대해 MediaPipe를 따로 돌렸을 때 왼손 검지 끝 좌표입니다.
+
+![같은 프레임의 원본과 확대 이미지에서 추출한 좌표 및 정규화 전후 비교](docs/assets/landmark-normalization.png)
 
 | 입력 이미지 | 정규화 전 `(X, Y)`, 픽셀 | 정규화 후 `(X, Y)` |
 |---|---:|---:|

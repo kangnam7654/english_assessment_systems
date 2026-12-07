@@ -1,5 +1,7 @@
 # Writing Data Synthesis
 
+[한국어](README.md)
+
 Given a grade and a genre, this workflow writes an English essay, assesses it against that grade's rubric and keeps the result in SQLite.
 It is a rebuild of writing data generation work I did at Creverse. No company code or private student data is included.
 

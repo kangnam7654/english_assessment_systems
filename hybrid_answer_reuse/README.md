@@ -1,5 +1,7 @@
 # Hybrid Answer Reuse
 
+[English](README.en.md)
+
 비슷한 질문에 이미 답한 적이 있으면 그 답을 다시 쓰고, 처음 보는 질문만 LLM에 보내는 검색 모듈입니다.
 크레버스에서 BM25와 벡터 검색을 섞어 LLM 호출을 줄였던 일을 공개 데이터로 다시 만들어 봤습니다. 회사 코드나 데이터는 없습니다.
 
@@ -41,3 +43,5 @@ BM25 점수는 질문별로 받을 수 있는 최대 점수로 나눠서 코사�
 
 ELL Stack Exchange로도 돌려 봤는데 어느 방법도 정답률 90%에 닿지 못했습니다.
 데이터 분할, 구간 추정, 재현 명령은 [docs/EXPERIMENT.md](docs/EXPERIMENT.md)에 따로 뒀습니다.
+
+데이터 라이선스는 CLINC150이 CC BY 3.0, ELL Stack Exchange 글이 CC BY-SA이고, 자세한 건 [데이터와 라이선스](docs/EXPERIMENT.md#데이터와-라이선스)에 있습니다.

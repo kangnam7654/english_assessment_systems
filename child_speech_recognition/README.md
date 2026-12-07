@@ -1,5 +1,7 @@
 # Child Speech Recognition
 
+[English](README.en.md)
+
 한국 아동이 말한 영어를 더 정확히 받아쓰도록 Parakeet TDT 0.6B v2를 NVIDIA NeMo로 파인튜닝했습니다.
 크레버스에서 했던 아동 영어 전사 개선 일을 AI Hub 음성으로 새로 실험해 다시 만들었습니다. 회사 코드나 데이터, 가중치는 없습니다.
 
@@ -23,6 +25,8 @@ python3 -m json.tool child_speech_recognition/results/test.json
 |---|---:|---:|
 | WER | 14.45% | 8.50% |
 | CER | 8.14% | 4.54% |
+
+![새 AI Hub 실험 결과 요약. 같은 Test 음성 4,567개에서 WER가 학습 전 14.45%, 학습 후 8.50%. 좋아진 전사 예시와 나빠진 전사 예시를 하나씩 표시하며, 무작위 표본은 아닙니다.](docs/assets/asr-results-overview.svg)
 
 Test는 Validation WER가 가장 낮았던 2.75 epoch 모델(10.78%)을 고른 뒤에만 썼습니다. 목표로 잡았던 Validation WER 10% 미만에는 못 미쳤습니다.
 일부 라벨은 로컬 Whisper 전사와 비교했지만, 다르다는 이유만으로 바꾸지는 않았습니다. `NNN`으로 표시된 녹음은 뺐습니다.
