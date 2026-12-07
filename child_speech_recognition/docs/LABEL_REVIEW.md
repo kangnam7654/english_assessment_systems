@@ -78,5 +78,5 @@ PYTHONPATH=child_speech_recognition/src python3 -m child_speech.cli.review_label
 결과의 `eligible.jsonl`은 사용할 수 있는 라벨, `excluded.jsonl`은 제외한 라벨,
 `summary.json`은 건수와 원본 ZIP 해시입니다. 이 파일에는 비공개 전사문이 들어 있으므로
 Git에 추가하지 마세요. 이 명령은 Train/Validation/Test를 나누거나 음성 ZIP을 수정하지
-않습니다. 그 데이터 준비 범위는 [README의 데이터 준비](../README.md#데이터-준비)을
+않습니다. 그 데이터 준비 범위는 [실험 기록의 데이터 준비](EXPERIMENTS.ko.md#데이터-준비)를
 참고하세요.
