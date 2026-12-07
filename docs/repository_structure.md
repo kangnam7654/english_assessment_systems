@@ -16,6 +16,24 @@ Python 구현은 `src`, 테스트는 `tests`, 상세 설명은 `docs`에 둡니�
 └── frontend/                 # 웹 UI가 있는 프로젝트에만 사용
 ```
 
+## 최상위 폴더 (Top-level folders)
+
+```text
+presentation_attitude_assessment/   영상 전처리, 학습, 분석 API
+writing_data_synthesis/             학년별 루브릭, 글 생성과 검수
+child_speech_recognition/           아동 ASR 실험과 공개 결과
+hybrid_answer_reuse/                BM25와 벡터를 결합한 검색, 답변 재사용 평가
+docs/                               공통 환경과 폴더 구조 안내
+```
+
+```text
+presentation_attitude_assessment/   video preprocessing, training and upload API
+writing_data_synthesis/             grade rubrics, generation and assessment
+child_speech_recognition/           child ASR experiments and public results
+hybrid_answer_reuse/                BM25 and vector hybrid search, answer-reuse evaluation
+docs/                               shared environment and folder conventions
+```
+
 ## 프로젝트별 이름
 
 | 프로젝트 폴더 | Python import | 환경 |
